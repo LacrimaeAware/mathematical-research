@@ -10,6 +10,49 @@ With $m-1$ runs per individual, two populations can have exactly the same distri
 
 For a population with at most two stages, this means measuring each individual twice and keeping the pairing. Even the exact distribution of unpaired totals can leave the response to a rate increase undetermined.
 
+## Two populations with the same single-run distribution
+
+Write $\operatorname{Exp}(\lambda)$ for an exponential waiting time with rate $\lambda$ and mean $1/\lambda$.
+
+- **Population A.** Everyone has one stage with waiting time $\operatorname{Exp}(1)$.
+- **Population B.** Half have one stage with rate $2$. The other half have two independent stages with rates $1$ and $2$. Each individual keeps the same type across runs.
+
+For a single run, the two-stage type in B has density $2(e^{-t}-e^{-2t})$ for $t\ge 0$. The calculation integrates over the time $u$ spent in the first stage.
+
+$$
+\begin{aligned}
+&\int_0^t e^{-u}\,2e^{-2(t-u)}\,du\\
+&\quad=2 e^{-2t}\int_0^t e^u\,du\\
+&\quad=2(e^{-t}-e^{-2t}).
+\end{aligned}
+$$
+
+Averaging this with the one-stage density $2e^{-2t}$ gives $e^{-t}$, exactly the density in A.
+
+**Why pairing helps.** In B the individual mean waiting times are $1/2$ and $3/2$, equally likely. Two runs from the same individual are independent given the type. Their covariance therefore equals the variance of the individual means. Each mean differs from $1$ by $1/2$, so the covariance is $1/4$. In A everyone has the same mean, so the covariance is zero.
+
+**Why the distinction matters.** Add $1$ to each stage rate. The new mean in A is $1/2$. In B the two types now have means $1/3$ and $1/2+1/3$, so the population mean is $7/12$. Even perfect knowledge of the original single-run density would leave the choice between these two predictions open.
+
+The deadline predictions differ too. After the increase, the two-stage density is $6(e^{-2t}-e^{-3t})$. Averaging it with $3e^{-3t}$ and integrating from $t$ to infinity gives the probability that B is still waiting at time $t$. It exceeds A’s probability $e^{-2t}$ by $(e^{-2t}-e^{-3t})/2$, which is positive for every $t>0$. At $t=\log 2$, A has a $3/4$ chance of finishing by the deadline and B has an $11/16$ chance.
+
+This calculation illustrates why one run can be insufficient. The general theorem concerns what the full joint distribution of matched runs determines.
+
+## Which deadline best separates the populations?
+
+In this example, suppose a single observation records whether a run finishes by a deadline. Choose the deadline to maximize the absolute difference in completion probabilities. Write $\theta>0$ for the amount added to every rate.
+
+Set $a=1+\theta$. The two-stage type now has rates $a$ and $a+1$. The same integral as above gives its density $a(a+1)(e^{-at}-e^{-(a+1)t})$. Average with the one-stage density and integrate. The probability of finishing by $t$ in A exceeds the probability in B by
+
+$$
+D(t,\theta)=\frac{\theta}{2}e^{-(1+\theta)t}(1-e^{-t}).
+$$
+
+For a fixed increase, the derivative in $t$ has the sign of $(a+1)e^{-t}-a$. The best deadline is therefore $\log((a+1)/a)$. For an increase of $1$, this gives **$\log(3/2)$**, with a probability difference of $2/27$. Waiting until $\log 2$ reduces that difference to $1/16$.
+
+If the deadline is fixed instead, only the factor $\theta e^{-\theta t}$ varies. It peaks at $\theta=1/t$. Increasing the rates further makes both populations likely to finish before the deadline.
+
+These choices maximize the probability gap for this particular pair of populations and a single yes-or-no observation. A different pair, observation cost or measurement rule can change the optimum.
+
 ## Estimating the response directly
 
 The intervention adds a known rate $\theta$ to each stage. An explicit unbiased statistic uses matched totals to estimate the resulting completion probability, with a uniform guarantee when the hidden rates have a positive lower bound.

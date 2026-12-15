@@ -4,6 +4,8 @@ Fix a column $k$ in Pascal’s triangle and read its entries $\binom{n}{k}$ as $
 
 Column $k=7$ shows why the power matters. Its entries take all three possible remainders modulo $3$. Modulo $9$, the only remainders are $0,1,3,6,8$.
 
+The list modulo $9$ can be checked in just $27$ rows. For $1\le j\le7$, each $\binom{27}{j}$ is divisible by $9$, since $j\binom{27}{j}=27\binom{26}{j-1}$ and $j$ contains at most one factor of $3$. Expanding $\binom{n+27}{7}$ by how many entries come from the last $27$ gives the same remainder as $\binom{n}{7}$. Thus the first $27$ rows suffice, with entries above the triangle taken as zero.
+
 ## How common are columns that reach every remainder?
 
 Fix any prime $p$. Among the first $X$ columns, the proportion that attain every remainder modulo every power of $p$ tends to one as $X$ grows. The same column works at every precision, though different entries can supply different remainders.

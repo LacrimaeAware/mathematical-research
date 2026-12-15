@@ -22,10 +22,12 @@ The proof combines finite-field calculations with the external large-sieve estim
 
 ## Further arithmetic application
 
-A later written deduction studies quadratic twists $E_n:y^2=x^3-n^2x$. Take $n$ to be a product of $k$ distinct primes in $(X,2X]$, each congruent to $1$ modulo $8$ and a quadratic residue modulo every other selected prime. Uniformly for $2\le k\le\sqrt{\log X}/32$, the deduction gives a proportion at least $1/3-o(1)$ of these products with rank zero and
+A later written deduction studies quadratic twists $E_n:y^2=x^3-n^2x$. Take $n$ to be a product of $k$ distinct primes in $(X,2X]$, each congruent to $1$ modulo $8$ and a quadratic residue modulo every other selected prime.
+
+The following proportion is **conditional on the Cassels pairing and analytic estimates** described below. As $X$ tends to infinity, uniformly for $2\le k\le\sqrt{\log X}/32$, at least a proportion $1/3-o(1)$ of these products give curves with rank zero over $\mathbb Q$ and
 
 $$\operatorname{Sha}(E_n/\mathbb Q)[2^\infty]\cong(\mathbb Z/2\mathbb Z)^{2k}.$$
 
-Here the group records an arithmetic obstruction to passing from local solutions to rational ones. The consequence connects the sign calculations to a concrete invariant of elliptic curves. Its proof combines a structured matrix calculation with named external Cassels-pairing and analytic inputs.
+The group displayed here is the part of the Tate–Shafarevich group killed by powers of two. The calculation uses the Cassels pairing matrix in [Xu, Theorem 4.8](https://arxiv.org/abs/2609.03238v2), the estimates of [Koymans and Smith](https://arxiv.org/abs/2405.09311v1), a pair estimate derived from [Smith, Theorem 5.8](https://arxiv.org/abs/2207.05674v2) and a Chebotarev estimate for a fixed number field.
 
 [Smith](https://arxiv.org/abs/2207.05143) studies the distribution of Selmer groups in twist families. The proportion above is taken among products satisfying the specified pairwise residue conditions, and the number of prime factors can grow with $X$.

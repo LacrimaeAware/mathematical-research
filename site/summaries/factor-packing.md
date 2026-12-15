@@ -4,6 +4,19 @@ An integer can fail to fit into two bounded factors even when its square fits in
 
 One construction counts a family of missing products. A separate construction bounds how far a multiplication-table ring’s depth falls below its dimension.
 
+## An example with a cap of 88
+
+Take $N=5940$. If two factors at most $88$ multiplied to $N$, the smaller would have to lie between $68$ and $77$. None of those ten integers divides $5940$. The square and cube admit the following factorizations.
+
+$$
+\begin{aligned}
+N^2 &= 66\cdot75\cdot81\cdot88,\\
+N^3 &= 55\cdot75\cdot81^2\cdot88^2.
+\end{aligned}
+$$
+
+This gives one obstruction at a small cap. Covering every sufficiently large cap requires a family of examples.
+
 ## A persistent square-and-cube obstruction
 
 For every integer $n\ge19624$, there is an integer $N$ that cannot be expressed as the product of two positive integers at most $n$, while $N^2$ is a product of four and $N^3$ a product of six positive integers at most $n$.

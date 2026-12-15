@@ -1,0 +1,17 @@
+<figure data-flip-demo hidden class="flip-demo">
+  <figcaption>Toggle 00 and 11 to change the routes.</figcaption>
+  <div class="flip-paths">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="via-upper" d="M 11 50 L 50 16 L 89 50"/>
+      <path class="via-lower" d="M 11 50 L 50 84 L 89 50"/>
+    </svg>
+    <span class="flip-end from">10<small>Start</small></span>
+    <span class="flip-end to">01<small>End</small></span>
+    <button type="button" data-route="upper" aria-label="Keep 00, left bit first" aria-pressed="true">00<small>Kept</small></button>
+    <button type="button" data-route="lower" aria-label="Keep 11, right bit first" aria-pressed="false">11<small>Excluded</small></button>
+    <span class="flip-way top">Left first</span>
+    <span class="flip-way bottom">Right first</span>
+  </div>
+  <output aria-live="polite"><span></span><small></small></output>
+</figure>
+<script src="../operator-order.js" defer></script>

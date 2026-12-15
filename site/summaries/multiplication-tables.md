@@ -6,9 +6,15 @@ The question is **how long it takes to reach that polynomial regime**. This is t
 
 Writing each number as its vector of prime exponents turns multiplication into addition. Equal products become integer relations between these vectors. The proof localizes the arithmetic structure of minimal relations and bounds their size; carefully chosen chains supply the lower constructions.
 
+## A count that becomes linear at two factors
+
+Take $S=\{1,2,16\}$. With $j$ copies of $16$ in a product of length $k$, the possible exponents of $2$ range from $4j$ through $4j+k-j$. For successive values of $j$, these intervals leave gaps of size $\max(0,3-k+j)$ for $0\le j<k$. Once $k\ge2$, the last two gaps have lengths $1$ and $2$, and there are no others.
+
+The count is therefore $4k+1-3=4k-2$ for every $k\ge2$. At $k=1$ there are three products, while the formula gives two. The onset is exactly two.
+
 ## Result
 
-Write $K(S)$ for the least nonnegative onset after which the polynomial formula holds. For integer alphabets drawn from $\{1,\ldots,n\}$, the worst possible onset has the sharp scale
+Write $K(S)$ for the least nonnegative integer from which the polynomial formula holds. For integer alphabets drawn from $\{1,\ldots,n\}$, the worst possible onset has the sharp scale
 
 $$\max_{\varnothing\ne S\subseteq\{1,\ldots,n\}}K(S)
 =\exp\!\left(\Theta\!\left(\frac{n^{1/3}}{\log n}\right)\right).$$

@@ -20,6 +20,15 @@ $$ (\mathrm{POL}\bmod M)\cap\bigl((R-R)\setminus\{0\}\bigr)\ne\varnothing.$$
 
 The gcd restriction is a consequence of this more general selection law. The written argument applies the external sieve to a fixed tuple.
 
+## Why the gcd cannot reach eight
+
+Suppose the greatest common divisor is $d\ge 8$. It is even, and every recurring gap is zero modulo $d$. To contradict the four-point law we need four distinct classes modulo $d$ that leave a residue unused at each prime dividing $d$.
+
+- For $d=8$, use $0,2,4,6$. Only the prime $2$ needs checking.
+- For every even $d\ge10$, use $0,2,6,8$. They are even and avoid $1$ modulo $3$. Four classes cannot fill the residues modulo any larger prime.
+
+In both cases the law forces a nonzero recurring residue modulo $d$, a contradiction. This deduction uses the selection law as an input. It does not decide which of the three smaller even values occurs.
+
 ## A related modular consequence
 
 Combining the selector with the [finite-group structure theorem](finite-symmetry.md) gives a density bound on residue classes. For $M$ coprime to $42$, at least $\lceil4M/9\rceil$ classes are occupied by zero or a positive or negative recurring gap. This describes how broadly those signed gaps spread around a modular number circle.

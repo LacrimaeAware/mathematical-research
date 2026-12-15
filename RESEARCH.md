@@ -2,7 +2,7 @@
 
 [Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)
 
-Each proof label applies to the result described in its summary.
+Worked examples · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)
 
 | Research | Result or question | Proof status |
 |---|---|---|
@@ -18,3 +18,5 @@ Each proof label applies to the result described in its summary.
 | [Prime-built arrays with near-maximal rank](site/summaries/arithmetic-tensors.md) | Distribution and rank guarantees for prime-symbol arrays, with a further application to quadratic twists of an elliptic curve. | Written proof |
 | [Matching decision boundaries even when they cancel](site/summaries/matching-stability.md) | A linear bound matches Gaussian decision boundaries even when coincident boundaries cancel. | Written proof |
 | [Two constructions for gaps in prime-pattern candidates](site/summaries/prime-patterns.md) | Two constructions bound the length of gaps among prime-pattern candidates. Lean checks the matching-based deduction under two stated hypotheses. | Lean-verified · Written proof |
+
+Full research proofs and Lean files are kept separately. [Proof labels and AI assistance](site/summaries/methods.md)

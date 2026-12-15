@@ -12,6 +12,8 @@ Erdős’s proposed upper bound is $\pi(n)+O(n^{2/3})$. The bound above still ha
 
 ## Condition on the products
 
+For instance, $\{2,3,4,5,6\}$ fails because $2\cdot6\cdot5=3\cdot4\cdot5$. Both triples include $5$. Any test that requires six distinct elements misses this collision.
+
 The condition includes pairs of subsets that share an element. The bound holds for sufficiently large $n$, with an absolute implied constant.
 
 [Péter Pál Pach’s work on multiplicative 3-Sidon sets](https://arxiv.org/abs/1801.08733) studies the related condition in which all six elements of a product equality are distinct.

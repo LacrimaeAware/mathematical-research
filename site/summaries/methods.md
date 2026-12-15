@@ -2,14 +2,18 @@
 
 ## Calculations
 
-Python is used to search for examples, compute exact finite counts and test estimators on simulated observations.
+The [Python checks](../../scripts/check_examples.py) enumerate every subset of the one- through four-bit cubes, test the factorial calculation on primes through 5,000 and compare deadline choices. The script uses only the standard library. These finite checks complement the arguments below.
 
-## Proof labels
+## What the proof labels cover
 
-**Written proof** indicates a mathematical argument for the stated result under its assumptions.
+The portfolio presents summaries and selected calculations. The [bit-flip argument](operator-order.md) and [factorial calculation](factorial-products.md) are included here in full. The longer research arguments and their Lean files are kept separately. A proof label records the work behind a particular statement. It carries no claim of peer review or priority.
 
-**Lean-verified** indicates that Lean checks the deductions specified in the note. The proof label names any external results those deductions assume.
+**Written proof** means a written argument exists for the result under its stated assumptions. For a calculation you can check here, see the [two populations with the same single-run distribution](hidden-stages.md).
+
+**Lean-verified** means Lean checked a specific deduction from stated assumptions. For example, the [prime-pattern note](prime-patterns.md) lists two results taken as inputs. Its stronger gap bound has a separate written argument.
+
+**Partial results** means the main question remains open. The summary describes which examples or special cases have been checked.
 
 <h2 id="ai-assistance">AI assistance</h2>
 
-I use AI for derivations, literature comparison, code and editing.
+I use AI for derivations, literature comparisons, code and editing. The bit-flip example and its extension to more bits were developed with AI assistance. The labels describe the checks on each claim.

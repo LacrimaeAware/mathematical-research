@@ -1,6 +1,6 @@
 # Building the portfolio
 
-The website uses static HTML and CSS. Markdown summaries are rendered with Marked and KaTeX; styles and fonts are bundled locally.
+The website uses static HTML, CSS and JavaScript. Marked and KaTeX render the Markdown summaries. Styles and fonts are bundled locally.
 
 ## Preview
 
@@ -20,6 +20,8 @@ Edit the homepage in `site/index.html`, its styles in `site/style.css`, and the 
 
 `site/research.json` supplies the topic order, subject filters and proof descriptions. A standalone checkout builds this committed snapshot. Maintainers can set `RESEARCH_REGISTRY_TOOL` to a local exporter script; the build then refreshes the snapshot before rendering and stops if export fails.
 
+The worked examples link to two supporting notes, [operator order](site/summaries/operator-order.md) and [factorial products](site/summaries/factorial-products.md), plus the existing hidden-stages summary. The build inserts the optional interactive diagram from `site/operator-demo.html` into the operator note. The explanation and proof remain readable without JavaScript.
+
 The public page has one subject filter. Each card carries proof labels explained on hover, focus or tap.
 
 Each metadata entry must match exactly one `data-research` card and summary page. The build generates proof badges and `RESEARCH.md` from the same snapshot. Topic scope paragraphs marked `proof-scope` are synchronized too. `README.md` is the repository front page; `media/portfolio-preview.jpg` is a screenshot of the site.
@@ -38,6 +40,10 @@ npm run pages
 Commit the changed source and `docs/` together. `dist/` and `node_modules/` stay untracked. Run `npm run test:pages` to test Pages preparation.
 
 KaTeX's license is distributed with its bundled assets.
+
+## Worked examples
+
+Run `python scripts/check_examples.py` with Python 3.10 or later for finite checks on the operator, factorial, deadline and other calculations. The checks use only the standard library.
 
 ## Python component tests
 

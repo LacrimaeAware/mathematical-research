@@ -16,6 +16,12 @@ $$
 
 For very small defects the bound is $2\eta+O(\eta^2)$. The leading coefficient 2 is optimal over this class of groups. The theorem leaves open how far the defect range can be enlarged.
 
+## What the bound measures
+
+Return to the clock. Choose an even hour uniformly with probability $1-q$, and an odd hour uniformly with probability $q$. For $0<q<1/2$, the distance to the uniform even-hour law is $q$. Adding two independent draws produces an odd hour with probability $2q(1-q)$. Since the result remains uniform within each parity class, the convolution defect is $q(1-2q)$.
+
+The ratio of the two distances approaches one as $q$ shrinks. This example explains how the defect is measured. The sharp coefficient of two comes from other laws.
+
 ## Finite quantum groups
 
 A related question concerns a state on a finite Kac quantum group. Here convolution combines states through the coproduct of the algebra. For sufficiently small $\eta=\|\phi*\phi-\phi\|$, there is an exactly idempotent state $\psi$ on the same algebra with $\|\phi-\psi\|\le 6\eta$. Both distances use the norm of linear functionals on that algebra. The bound and the small-defect threshold are uniform in its dimension.

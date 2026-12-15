@@ -4,7 +4,9 @@
 
 Several measurements can vary together because of a few hidden factors. Suppose the number of factors and the center are known, background noise can differ by coordinate, and a small fraction of whole observations can be replaced. Even among the clean observations, magnitudes can vary so widely that a covariance matrix need not exist. The target is the shape of the distribution, which describes the relative spread in different directions.
 
-For independent elliptical observations, a recovery theorem separates the factor component from the diagonal noise when the factor directions are sufficiently spread out, the noise is bounded above and below, and a positive lower bound on factor strengths is known. If every row is eligible for replacement, the initial estimate still carries a sample cost quadratic in the number of coordinates at fixed accuracy. With an additional clean sample whose size grows linearly with dimension, a separate theorem avoids that quadratic cost. Can the same saving be obtained without a trusted sample when the factor strengths are unequal?
+For independent elliptical observations, a recovery theorem separates the factor component from the diagonal noise when the factor directions are sufficiently spread out, the noise is bounded above and below, and a positive lower bound on factor strengths is known.
+
+When every row is eligible for replacement, the current method uses an initial estimate whose sample bound grows quadratically in the number of coordinates at fixed accuracy, up to logarithmic factors. Whether that cost is necessary remains open. With an additional clean sample whose size grows linearly with dimension, a separate method avoids the quadratic term for a fixed number of factors. Can the same saving be obtained without a trusted sample when the factor strengths are unequal?
 
 ## How much can a distribution change when two draws are combined?
 

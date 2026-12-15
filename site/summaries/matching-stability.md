@@ -8,19 +8,27 @@ Here a model changes its binary answer each time an input crosses a straight bou
 
 The theorem gives a **linear bound on the cost of pairing boundaries that nearly cancel**, under Gaussian inputs. It allows boundaries to coincide or approach one another. Its constant depends on the number of boundaries and their distance from the origin, independently of the surrounding dimension.
 
-Exact cancellation already explains why identical boundaries disappear. The quantitative result measures how close the boundaries must be when cancellation is only approximate. With separated true boundaries, a consequence matches every true boundary to a distinct estimated one, with error proportional to prediction error.
+Exact cancellation already explains why identical boundaries disappear. The quantitative result measures how close the boundaries must be when cancellation is only approximate. If the true boundaries are separated and the prediction error is sufficiently small, every true boundary matches a distinct estimated one with error proportional to prediction error.
 
 ## The guarantee
 
-Take an even number $k$ of boundary tests $h_i(x)=\operatorname{sign}(u_i\cdot x-b_i)$, where $\|u_i\|=1$ and $|b_i|\le T$. Define the departure of their combined output from a constant by
+Take an even number $k\ge 2$ of boundary tests $h_i(x)=\operatorname{sign}(u_i\cdot x-b_i)$, where $\|u_i\|=1$ and $|b_i|\le T$. Define the departure of their combined output from a constant by
 
 $$\Delta=1-\left|\mathbb E\prod_{i=1}^k h_i(G)\right|,\qquad G\sim N(0,I).$$
 
-If $D$ is the least total angle-and-threshold error over all pairings, the written proof establishes
+The same boundary can be written as $(u,b)$ or $(-u,-b)$. Reversing both signs flips the test away from the boundary but leaves $\Delta$ unchanged. Taking the smaller cost over the two orientations gives
+
+$$d_{ij}=\min_{s=\pm1}\bigl(\arccos(s\,u_i\cdot u_j)+|b_i-s b_j|\bigr).$$
+
+Let $D$ be the smallest sum of these costs over all ways of pairing the $k$ tests. The written proof establishes
 
 $$\sqrt{\pi/2}\,\Delta\le D\le C(k,T)\,\Delta.$$
 
 The global constant is explicit and can be large. A sharper estimate applies when the true boundaries are separated.
+
+## Two lines through the origin
+
+Take two lines in the plane with smaller angle $\alpha\le\pi/2$. Choose the signs of the tests so that their normals make angle $\alpha$. The tests disagree in two wedges of total angle $2\alpha$. A standard Gaussian has uniform direction, so disagreement has probability $\alpha/\pi$. Thus $\Delta=2\alpha/\pi$ and the only matching costs $D=\alpha$. Here the exact relation is $D=(\pi/2)\Delta$.
 
 ## Approach
 

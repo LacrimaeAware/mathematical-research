@@ -2,17 +2,19 @@
 
 Consider a classifier whose label changes each time an input crosses one of several straight boundaries. If a polynomial predictor almost always gives the same label, how closely must it reproduce those boundaries?
 
-For Gaussian observations and a fixed number of separated boundaries, sufficiently small prediction error bounds the **error in the polynomial coefficients** by a constant times the prediction error. That constant is independent of the surrounding dimension. The results also give convex reconstruction from label measurements and recovery guarantees for corrupted samples.
+Suppose the inputs are standard Gaussian and the target has $r$ separated boundaries with bounded offsets. For a normalized polynomial predictor of degree at most $r$, sufficiently small prediction error bounds the **error in the polynomial coefficients** by a constant times the prediction error. That constant is independent of the surrounding dimension. Normalization matters because doubling every coefficient leaves all predictions unchanged.
 
 ## A reconstruction example
 
 Low-degree label moments summarize how the labels correlate with polynomial features.
 
-In a quadratic example with true boundaries at $-1$ and $1$, directly treating the label moments as polynomial coefficients puts the boundaries near $\pm1.32477$ and misclassifies about 13.2% of the Gaussian population. Convex reconstruction recovers the target from the same exact moments. In this symmetric one-dimensional example, knowing in advance that the boundaries are at $-a$ and $a$ also lets one recover $a$ from the mean label alone.
+For $X\sim N(0,1)$, let the label be $\operatorname{sign}(X^2-1)$. The true boundaries are $-1$ and $1$. Using the label moments through degree two directly as coefficients in the orthonormal Hermite basis puts the boundaries near $\pm1.32477$ and misclassifies about 13.2% of the Gaussian population. Convex reconstruction recovers the target from the same exact moments. In this symmetric one-dimensional example, knowing in advance that the boundaries are at $-a$ and $a$ also lets one recover $a$ from the mean label alone.
 
 ## The coefficient guarantee
 
-Let $P$ be a normalized product of $r$ distinct affine linear factors, with threshold magnitudes at most $T$ and separation at least $\eta$. For a normalized polynomial $Q$ of degree at most $r$, sufficiently small Gaussian sign error $\varepsilon$ implies
+Let $P$ be the product of $r\ge 2$ factors $u_i\cdot x-b_i$, rescaled to have Gaussian $L^2$ norm one. Each normal has unit length and each threshold satisfies $|b_i|\le T$. Require every pair of boundaries to be at least $\eta>0$ apart in the [angle-and-threshold distance](matching-stability.md), which treats $(u,b)$ and $(-u,-b)$ as the same boundary.
+
+For any polynomial $Q$ of degree at most $r$ with $\|Q\|_2=1$, let $\varepsilon$ be the probability that $Q$ and $P$ have different signs on a standard Gaussian input. For sufficiently small $\varepsilon$,
 
 $$\|Q-P\|_2\le C(r,T,\eta)\,\varepsilon.$$
 
@@ -26,11 +28,11 @@ An adversary may also replace a fraction $\xi$ of whole observations, including 
 
 ## Direct fitting and moment measurements
 
-The manuscript also compares recovering from moments with fitting the observations directly. If $m$ of $N$ observations are replaced, an empirical sign-error minimizer satisfies a coefficient bound of order
+The manuscript also compares recovering from moments with fitting the observations directly. In dimension $n$, a polynomial of degree at most $r$ has $M=\binom{n+r}{r}$ coefficients. If $m$ of $N$ observations are replaced, an empirical sign-error minimizer satisfies a coefficient bound of order
 
-$$O_{r,T,\eta}\!\left(\frac{m}{N}+\frac{M\log N+\log(1/\beta)}{N}\right),\qquad M=\binom{n+r}{r},$$
+$$O_{r,T,\eta}\!\left(\frac{m}{N}+\frac{M\log N+\log(1/\beta)}{N}\right)$$
 
-with probability at least $1-\beta$, in the small-error regime. Here $n$ is the input dimension.
+with probability at least $1-\beta$ in the small-error regime.
 
 A two-boundary example gives a raw-sample lower bound of order $(m+1)/N$. A separate conditioning calculation quantifies how moment inversion becomes less stable as two boundaries approach one another. Together these results distinguish the cost of limited measurements from the cost of noisy observations.
 

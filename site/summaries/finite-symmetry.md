@@ -6,6 +6,10 @@ How few connections can a network have if every four points must contain a conne
 
 The theorem establishes that, under a **4/9 density threshold** and the group assumptions below, the network must contain a pattern of **seven repeating classes**. Each class is connected internally and to its two neighbors around a cycle.
 
+## The smallest example
+
+Take the seven residues modulo $7$ and allow the differences $0,1,-1$. The graph is a cycle and the density is $3/7<4/9$. Four chosen vertices cannot all be nonadjacent. Each would need its own unchosen successor, requiring at least eight vertices. In the complementary graph each vertex has degree four, giving fourteen edges and no four-vertex clique.
+
 ## Group assumptions and conclusion
 
 Let $G$ be a finite abelian group whose size is divisible by neither 2 nor 3. Let $D=-D$ contain zero, and connect distinct $x,y\in G$ when $x-y\in D$. Suppose every four vertices contain a connected pair and $|D|<4|G|/9$.
