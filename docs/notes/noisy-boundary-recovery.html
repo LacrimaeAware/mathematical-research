@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
 
+
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 <header class="mast"><div class="frame">
@@ -16,13 +17,13 @@
       <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>
-<main class="frame note" id="content"><header class="note-lead"><h1>Recovering two boundaries and their noise rates</h1><p>Suppose a device reports whether two hidden linear tests agree, but sometimes flips its answer. The two output classes may have different, unknown error rates. Can the measurements identify both the hidden tests and the errors?</p></header>
-<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+<main class="frame note" id="content"><header class="note-lead illustrated"><div class="argument"><h1>Recovering two boundaries and their noise rates</h1><p>Suppose a device reports whether two hidden linear tests agree, but sometimes flips its answer. The two output classes may have different, unknown error rates. Can the measurements identify both the hidden tests and the errors?</p></div><figure class="study-drawing"><svg viewBox="0 0 330 196" aria-hidden="true"><path d="M52 17H278V179H52Z" stroke="none" stroke-width="0" fill="#e3f4ef" stroke-linejoin="round" stroke-linecap="round" /><path d="M52 17H165V98H52ZM165 98H278V179H165Z" stroke="none" stroke-width="0" fill="#fae2d2" stroke-linejoin="round" stroke-linecap="round" /><path d="M165 17V179M52 98H278" stroke="#10394a" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" /><circle cx="67" cy="30" r="6.5" fill="#b94a1c" /><circle cx="95" cy="30" r="6.5" fill="#b94a1c" /><circle cx="123" cy="30" r="6.5" fill="#b94a1c" /><circle cx="151" cy="30" r="6.5" fill="#b94a1c" /><circle cx="179" cy="30" r="6.5" fill="#007568" /><circle cx="207" cy="30" r="6.5" fill="#007568" /><circle cx="235" cy="30" r="6.5" fill="#b94a1c" stroke="#142e3d" stroke-width="2"/><circle cx="263" cy="30" r="6.5" fill="#007568" /><circle cx="67" cy="57" r="6.5" fill="#b94a1c" /><circle cx="95" cy="57" r="6.5" fill="#b94a1c" /><circle cx="123" cy="57" r="6.5" fill="#b94a1c" /><circle cx="151" cy="57" r="6.5" fill="#b94a1c" /><circle cx="179" cy="57" r="6.5" fill="#007568" /><circle cx="207" cy="57" r="6.5" fill="#007568" /><circle cx="235" cy="57" r="6.5" fill="#007568" /><circle cx="263" cy="57" r="6.5" fill="#007568" /><circle cx="67" cy="84" r="6.5" fill="#007568" stroke="#142e3d" stroke-width="2"/><circle cx="95" cy="84" r="6.5" fill="#b94a1c" /><circle cx="123" cy="84" r="6.5" fill="#b94a1c" /><circle cx="151" cy="84" r="6.5" fill="#b94a1c" /><circle cx="179" cy="84" r="6.5" fill="#007568" /><circle cx="207" cy="84" r="6.5" fill="#b94a1c" stroke="#142e3d" stroke-width="2"/><circle cx="235" cy="84" r="6.5" fill="#007568" /><circle cx="263" cy="84" r="6.5" fill="#007568" /><circle cx="67" cy="111" r="6.5" fill="#007568" /><circle cx="95" cy="111" r="6.5" fill="#007568" /><circle cx="123" cy="111" r="6.5" fill="#007568" /><circle cx="151" cy="111" r="6.5" fill="#007568" /><circle cx="179" cy="111" r="6.5" fill="#b94a1c" /><circle cx="207" cy="111" r="6.5" fill="#b94a1c" /><circle cx="235" cy="111" r="6.5" fill="#b94a1c" /><circle cx="263" cy="111" r="6.5" fill="#b94a1c" /><circle cx="67" cy="138" r="6.5" fill="#007568" /><circle cx="95" cy="138" r="6.5" fill="#007568" /><circle cx="123" cy="138" r="6.5" fill="#007568" /><circle cx="151" cy="138" r="6.5" fill="#007568" /><circle cx="179" cy="138" r="6.5" fill="#b94a1c" /><circle cx="207" cy="138" r="6.5" fill="#b94a1c" /><circle cx="235" cy="138" r="6.5" fill="#b94a1c" /><circle cx="263" cy="138" r="6.5" fill="#007568" stroke="#142e3d" stroke-width="2"/><circle cx="67" cy="165" r="6.5" fill="#007568" /><circle cx="95" cy="165" r="6.5" fill="#007568" /><circle cx="123" cy="165" r="6.5" fill="#007568" /><circle cx="151" cy="165" r="6.5" fill="#007568" /><circle cx="179" cy="165" r="6.5" fill="#b94a1c" /><circle cx="207" cy="165" r="6.5" fill="#b94a1c" /><circle cx="235" cy="165" r="6.5" fill="#b94a1c" /><circle cx="263" cy="165" r="6.5" fill="#b94a1c" /></svg><figcaption>Each outlined point has a flipped label in this example.</figcaption></figure></header>
+<div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     <a href="#result">Result</a>
 <a href="#the-model">The model</a>
 <a href="#two-models-that-agree-through-degree-three">Two models that agree through degree three</a>
 <a href="#approach">Approach</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose">
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose">
 <p>Recovery with unknown asymmetric label noise has an established theory, including <a href="https://proceedings.mlr.press/v30/Scott13.html">Scott, Blanchard and Handy’s work</a>. This study asks which low-order measurements contain enough information for a specific two-boundary model.</p>
 <h2 id="result">Result</h2>
 <p><strong>Two different pairs of boundaries and noise rates can have identical label-weighted population moments through degree three.</strong> Under the Gaussian model below, adding selected fourth-degree moments identifies both the boundaries and the rates. The ambiguity concerns what these moments reveal. A method using the full observations can access other information.</p>
@@ -103,7 +104,6 @@ s=\mathbb E[Y\cos(2\phi)] &amp;= 2\gamma\sin\theta/\pi,\\
 <p>Recovery becomes less stable as the angle between the boundaries narrows. <a href="geometry-recovery.html">Recovery from corrupted Gaussian observations</a> treats a different source of error, where entire inputs and labels can be replaced.</p>
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="../index.html#research">Research index</a>
-    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+<a href="../notes/methods.html#ai-assistance">AI assistance</a>
     <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
 </body></html>

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
 
+
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 <header class="mast"><div class="frame">
@@ -16,12 +17,12 @@
       <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>
-<main class="frame note" id="content"><header class="note-lead"><h1>Current mathematical questions</h1></header>
-<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+<main class="frame note" id="content"><header class="note-lead"><div class="argument"><h1>Current mathematical questions</h1></div></header>
+<div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     <a href="#how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">How many observations reveal shared factors when some rows are corrupted?</a>
 <a href="#how-much-can-a-distribution-change-when-two-draws-are-combined">How much can a distribution change when two draws are combined?</a>
 <a href="#how-many-labels-are-needed-to-recover-gaussian-decision-boundaries">How many labels are needed to recover Gaussian decision boundaries?</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose"><h2 id="how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">How many observations reveal shared factors when some rows are corrupted?</h2>
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose"><h2 id="how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">How many observations reveal shared factors when some rows are corrupted?</h2>
 <p>Several measurements can vary together because of a few hidden factors. Suppose the number of factors and the center are known, background noise can differ by coordinate, and a small fraction of whole observations can be replaced. Even among the clean observations, magnitudes can vary so widely that a covariance matrix need not exist. The target is the shape of the distribution, which describes the relative spread in different directions.</p>
 <p>For independent elliptical observations, a recovery theorem separates the factor component from the diagonal noise when the factor directions are sufficiently spread out, the noise is bounded above and below, and a positive lower bound on factor strengths is known.</p>
 <p>When every row is eligible for replacement, the current method uses an initial estimate whose sample bound grows quadratically in the number of coordinates at fixed accuracy, up to logarithmic factors. Whether that cost is necessary remains open. With an additional clean sample whose size grows linearly with dimension, a separate method avoids the quadratic term for a fixed number of factors. Can the same saving be obtained without a trusted sample when the factor strengths are unequal?</p>
@@ -32,7 +33,6 @@
 <p>When there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> boundaries in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> dimensions, the exponent of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> in the labeled sample bound is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mi>r</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil r/2\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord">/2</span><span class="mclose">⌉</span></span></span></span>, up to logarithmic factors with other parameters fixed. The procedure also uses simulated, unlabeled Gaussian points and more computation than the labeled count suggests. Can the computational cost be reduced while retaining the same guarantee on corrupted training data? <a href="geometry-recovery.html">Geometry of Gaussian decision boundaries</a></p>
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="../index.html#research">Research index</a>
-    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+<a href="../notes/methods.html#ai-assistance">AI assistance</a>
     <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
 </body></html>

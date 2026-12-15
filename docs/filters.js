@@ -1,3 +1,12 @@
+// Older bookmarks point to the triangle on the index.
+function followTriangle() {
+  if (['#pascal','#column','#residues','#triangle-name','#triangle-desc'].includes(location.hash)) {
+    location.replace('notes/binomial-residues.html'+location.hash);
+  }
+}
+followTriangle();
+window.addEventListener('hashchange',followTriangle);
+
 const controls = document.querySelector('[data-research-filters]');
 const grid = document.querySelector('#research-list');
 const count = document.querySelector('#research-count');

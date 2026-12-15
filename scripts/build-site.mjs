@@ -1,4 +1,5 @@
-import {mast, footer, triangle, topicRow, notePage} from './layout.mjs';
+import {examples} from './diagrams.mjs';
+import {mast, footer, topicRow, notePage} from './layout.mjs';
 import {readFile, writeFile, mkdir, cp, rm} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -57,7 +58,7 @@ const orderedCards = Object.keys(research.entries).map((slug, i) => topicRow(car
 index=index.replace(/(<section class="research-grid"[^>]*>)[\s\S]*?(<\/section>)/, `$1\n${orderedCards}\n$2`);
 index=index.replace('<!-- mast -->',mast())
   .replace('<!-- footer -->',footer())
-  .replace('<!-- pascal -->',triangle())
+  .replace('<!-- worked-examples -->',examples())
   .replace('<!-- research-filters -->',filters)
   .replace('<!-- research-count -->',`${found.size} research topics`)
   .replace(/data-math="([^"]*)"><\/(strong|span)>/g,(_,tex,tag)=>`>${math(tex,false)}</${tag}>`);

@@ -1,11 +1,12 @@
 # Mathematical investigations
 
-Can a short interval have high rank? [Move the rank slider](https://lacrimaeaware.github.io/mathematical-research/notes/operator-rank.html) to see how well a low-rank matrix can reproduce a pattern of 100 marks. [Read the argument](site/summaries/operator-rank.md).
+**[Explore the worked examples](https://lacrimaeaware.github.io/mathematical-research/)** · [Research index](RESEARCH.md) · [Current questions](site/summaries/research-workflow.md)
 
-Other worked examples cover [what paired observations reveal](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html), [how a missing state changes the order of two flips](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) and [when a factorial congruence breaks](site/summaries/factorial-products.md).
+[![Mathematical investigations portfolio](media/portfolio-preview.jpg?v=20261215b)](https://lacrimaeaware.github.io/mathematical-research/)
 
-**[Explore the portfolio →](https://lacrimaeaware.github.io/mathematical-research/)** · [Research index](RESEARCH.md) · [Current questions](site/summaries/research-workflow.md)
-
-[![Mathematical investigations portfolio](media/portfolio-preview.jpg?v=20261215)](https://lacrimaeaware.github.io/mathematical-research/)
+- [Operator order](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) · Remove a state and see which route survives.
+- [Matrix rank](https://lacrimaeaware.github.io/mathematical-research/notes/operator-rank.html) · Fit a pattern of marks with a limited number of rank-one terms.
+- [Hidden stages](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html) · Compare two processes that agree on a single trial.
+- [Factorial products](https://lacrimaeaware.github.io/mathematical-research/notes/factorial-products.html) · Follow a congruence to the first split where it fails.
 
 [Proof labels and AI assistance](site/summaries/methods.md) · [Reproduce the calculations](scripts/check_examples.py) · [Build the site](DEVELOPMENT.md)

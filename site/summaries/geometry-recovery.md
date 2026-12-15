@@ -12,7 +12,7 @@ For $X\sim N(0,1)$, let the label be $\operatorname{sign}(X^2-1)$. The true boun
 
 ## The coefficient guarantee
 
-Let $P$ be the product of $r\ge 2$ factors $u_i\cdot x-b_i$, rescaled to have Gaussian $L^2$ norm one. Each normal has unit length and each threshold satisfies $|b_i|\le T$. Require every pair of boundaries to be at least $\eta>0$ apart in the [angle-and-threshold distance](matching-stability.md), which treats $(u,b)$ and $(-u,-b)$ as the same boundary.
+Let $P$ be the product of $r\ge 2$ factors $u_i\cdot x-b_i$, rescaled to have Gaussian $L^2$ norm one. Each normal has unit length and each threshold satisfies $|b_i|\le T$. Require every pair of boundaries to be at least $\eta>0$ apart in the angle-and-threshold distance, which treats $(u,b)$ and $(-u,-b)$ as the same boundary.
 
 For any polynomial $Q$ of degree at most $r$ with $\|Q\|_2=1$, let $\varepsilon$ be the probability that $Q$ and $P$ have different signs on a standard Gaussian input. For sufficiently small $\varepsilon$,
 

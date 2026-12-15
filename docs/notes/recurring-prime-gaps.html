@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
 
+
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 <header class="mast"><div class="frame">
@@ -16,14 +17,14 @@
       <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>
-<main class="frame note" id="content"><header class="note-lead"><h1>A common-divisor restriction on recurring prime gaps</h1><ul class="research-tags" aria-label="Subjects and proof status"><li>Number theory</li><li class="proof-tag"><button type="button" data-proof-help aria-expanded="false" aria-describedby="scope-recurring-prime-gaps-written">Written proof <span aria-hidden="true">ⓘ</span></button><span class="scope-tooltip" id="scope-recurring-prime-gaps-written" role="tooltip" hidden>Written four-point selection law and gcd classification using Merikoski’s corrected four-group sieve and a fixed CRT construction. The modular corollary also uses the finite-group structure theorem.</span></li></ul><p>Some distances between consecutive primes occur infinitely often. These recurring distances are called <strong>Polignac numbers</strong>. Polignac’s conjecture predicts that every positive even distance recurs; the twin-prime conjecture is the distance-two case.</p></header>
-<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+<main class="frame note" id="content"><header class="note-lead illustrated"><div class="argument"><h1>A common-divisor restriction on recurring prime gaps</h1><ul class="research-tags" aria-label="Subjects and proof status"><li>Number theory</li><li class="proof-tag"><button type="button" data-proof-help aria-expanded="false" aria-describedby="scope-recurring-prime-gaps-written">Written proof <span aria-hidden="true">ⓘ</span></button><span class="scope-tooltip" id="scope-recurring-prime-gaps-written" role="tooltip" hidden>Written four-point selection law and gcd classification using Merikoski’s corrected four-group sieve and a fixed CRT construction. The modular corollary also uses the finite-group structure theorem.</span></li></ul><p>Some distances between consecutive primes occur infinitely often. These recurring distances are called <strong>Polignac numbers</strong>. Polignac’s conjecture predicts that every positive even distance recurs; the twin-prime conjecture is the distance-two case.</p></div><figure class="study-drawing"><svg viewBox="0 0 330 196" aria-hidden="true"><path d="M25 106H305" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><circle cx="25" cy="106" r="5.5" fill="#10394a" /><text x="25" y="131" fill="#10394a" text-anchor="middle" font-size="16">3</text><path d="M25 92H53" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="39" y="79" fill="#007568" text-anchor="middle" font-size="17">2</text><circle cx="53" cy="106" r="5.5" fill="#10394a" /><text x="53" y="131" fill="#10394a" text-anchor="middle" font-size="16">5</text><path d="M53 92H81" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="67" y="79" fill="#007568" text-anchor="middle" font-size="17">2</text><circle cx="81" cy="106" r="5.5" fill="#10394a" /><text x="81" y="131" fill="#10394a" text-anchor="middle" font-size="16">7</text><path d="M81 92H137" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="109" y="79" fill="#b94a1c" text-anchor="middle" font-size="17">4</text><circle cx="137" cy="106" r="5.5" fill="#10394a" /><text x="137" y="131" fill="#10394a" text-anchor="middle" font-size="16">11</text><path d="M137 92H165" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="151" y="79" fill="#007568" text-anchor="middle" font-size="17">2</text><circle cx="165" cy="106" r="5.5" fill="#10394a" /><text x="165" y="131" fill="#10394a" text-anchor="middle" font-size="16">13</text><path d="M165 92H221" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="193" y="79" fill="#b94a1c" text-anchor="middle" font-size="17">4</text><circle cx="221" cy="106" r="5.5" fill="#10394a" /><text x="221" y="131" fill="#10394a" text-anchor="middle" font-size="16">17</text><path d="M221 92H249" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="235" y="79" fill="#007568" text-anchor="middle" font-size="17">2</text><circle cx="249" cy="106" r="5.5" fill="#10394a" /><text x="249" y="131" fill="#10394a" text-anchor="middle" font-size="16">19</text><path d="M249 92H305" stroke="#007568" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="277" y="79" fill="#b94a1c" text-anchor="middle" font-size="17">4</text><circle cx="305" cy="106" r="5.5" fill="#10394a" /><text x="305" y="131" fill="#10394a" text-anchor="middle" font-size="16">23</text></svg><figcaption>Distances between consecutive primes, from 3 through 23.</figcaption></figure></header>
+<div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     <a href="#result">Result</a>
 <a href="#the-four-point-law">The four-point law</a>
 <a href="#why-the-gcd-cannot-reach-eight">Why the gcd cannot reach eight</a>
 <a href="#a-related-modular-consequence">A related modular consequence</a>
 <a href="#approach">Approach</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose">
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose">
 <p>The question here concerns what the recurring distances must have in common. The argument uses the four-group sieve in <a href="https://arxiv.org/html/1811.03008v3#S4">Merikoski’s <em>Limit points of normalized prime gaps</em>, Proposition 18 in the corrected version</a>.</p>
 <h2 id="result">Result</h2>
 <p>The four-point selection law gives a restriction on the entire set of recurring gaps:</p>
@@ -45,7 +46,6 @@
 <p>This studies actual consecutive-prime gaps. The separate <a href="prime-patterns.html">long-gap construction</a> studies patterns that survive small-prime divisibility tests.</p>
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="../index.html#research">Research index</a>
-    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+<a href="../notes/methods.html#ai-assistance">AI assistance</a>
     <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
 </body></html>

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
 
+
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 <header class="mast"><div class="frame">
@@ -16,15 +17,15 @@
       <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>
-<main class="frame note" id="content"><header class="note-lead"><h1>A seven-part pattern forced by symmetry</h1><ul class="research-tags" aria-label="Subjects and proof status"><li>Combinatorics</li><li>Algebra</li><li class="proof-tag"><button type="button" data-proof-help aria-expanded="false" aria-describedby="scope-finite-symmetry-written">Written proof <span aria-hidden="true">ⓘ</span></button><span class="scope-tooltip" id="scope-finite-symmetry-written" role="tooltip" hidden>Written proof of the 4/9 structure theorem and its exact extremal consequences in the specified finite abelian groups. Specific finite density, quotient and fibre deductions are also checked in Lean.</span></li></ul><p>How few connections can a network have if every four points must contain a connected pair? This is a version of a question from Turán’s extremal graph theory. <a href="https://arxiv.org/abs/2606.29284">Li and Yang</a> study it for networks where a group supplies the same connection rule at every point, including what changes beyond groups of prime size.</p></header>
-<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+<main class="frame note" id="content"><header class="note-lead illustrated"><div class="argument"><h1>A seven-part pattern forced by symmetry</h1><ul class="research-tags" aria-label="Subjects and proof status"><li>Combinatorics</li><li>Algebra</li><li class="proof-tag"><button type="button" data-proof-help aria-expanded="false" aria-describedby="scope-finite-symmetry-written">Written proof <span aria-hidden="true">ⓘ</span></button><span class="scope-tooltip" id="scope-finite-symmetry-written" role="tooltip" hidden>Written proof of the 4/9 structure theorem and its exact extremal consequences in the specified finite abelian groups. Specific finite density, quotient and fibre deductions are also checked in Lean.</span></li></ul><p>How few connections can a network have if every four points must contain a connected pair? This is a version of a question from Turán’s extremal graph theory. <a href="https://arxiv.org/abs/2606.29284">Li and Yang</a> study it for networks where a group supplies the same connection rule at every point, including what changes beyond groups of prime size.</p></div><figure class="study-drawing"><svg viewBox="0 0 330 196" aria-hidden="true"><path d="M165 21L225.2 49.99" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M225.2 49.99L240.07 115.13" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M240.07 115.13L198.41 167.37" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M198.41 167.37L131.59 167.37" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M131.59 167.37L89.93 115.13" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M89.93 115.13L104.8 49.99" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M104.8 49.99L165 21" stroke="#c2deda" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><circle cx="165" cy="21" r="15" fill="#007568" /><text x="165" y="26" fill="white" text-anchor="middle" font-size="15">0</text><circle cx="225.2" cy="49.99" r="15" fill="#e1eeec" /><text x="225.2" y="54.99" fill="#10394a" text-anchor="middle" font-size="15">1</text><circle cx="240.07" cy="115.13" r="15" fill="#007568" /><text x="240.07" y="120.13" fill="white" text-anchor="middle" font-size="15">2</text><circle cx="198.41" cy="167.37" r="15" fill="#e1eeec" /><text x="198.41" y="172.37" fill="#10394a" text-anchor="middle" font-size="15">3</text><circle cx="131.59" cy="167.37" r="15" fill="#007568" /><text x="131.59" y="172.37" fill="white" text-anchor="middle" font-size="15">4</text><circle cx="89.93" cy="115.13" r="15" fill="#e1eeec" /><text x="89.93" y="120.13" fill="#10394a" text-anchor="middle" font-size="15">5</text><circle cx="104.8" cy="49.99" r="15" fill="#007568" /><text x="104.8" y="54.99" fill="white" text-anchor="middle" font-size="15">6</text></svg><figcaption>Four selected vertices. The edge from 6 to 0 joins two of them.</figcaption></figure></header>
+<div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     <a href="#result">Result</a>
 <a href="#the-smallest-example">The smallest example</a>
 <a href="#group-assumptions-and-conclusion">Group assumptions and conclusion</a>
 <a href="#an-exact-extremal-consequence">An exact extremal consequence</a>
 <a href="#connection-to-earlier-work">Connection to earlier work</a>
 <a href="#proof-scope">Proof scope</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose">
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose">
 <h2 id="result">Result</h2>
 <p>The theorem establishes that, under a <strong>4/9 density threshold</strong> and the group assumptions below, the network must contain a pattern of <strong>seven repeating classes</strong>. Each class is connected internally and to its two neighbors around a cycle.</p>
 <h2 id="the-smallest-example">The smallest example</h2>
@@ -43,7 +44,6 @@
 <!-- /proof-scope -->
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="../index.html#research">Research index</a>
-    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+<a href="../notes/methods.html#ai-assistance">AI assistance</a>
     <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
 </body></html>

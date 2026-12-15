@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
+
 <link rel="stylesheet" href="../experiments.css">
 <script src="../hidden-stages.js" defer></script>
 </head><body>
@@ -21,12 +22,8 @@
   <div class="question">
     <h1>How many repeats reveal hidden stages?</h1>
     <p class="intro">Two populations have identical waiting-time distributions on a single run. In A, everyone completes a single stage. In B, half the people need two stages. Can a second run from the same person reveal the difference?</p>
-    <p class="finding">The covariance of paired times is <strong>zero in A and ¼ in B.</strong> Raising each stage rate by one reveals a difference in completion times, too.</p>
-    <div class="by">
-      <a href="#two-populations-with-the-same-single-run-distribution">Why pairing works</a>
-      <a href="#which-deadline-best-separates-the-populations">Best deadline</a>
-      <a href="#an-exact-observation-threshold">General result</a>
-    </div>
+    <p class="finding">People in B keep the same number of stages across runs. <strong>Only B predicts correlated waiting times.</strong></p>
+
     <ul class="research-tags" aria-label="Subjects and proof status"><li>Probability</li><li>Statistics</li><li class="proof-tag"><button type="button" data-proof-help aria-expanded="false" aria-describedby="scope-hidden-stages-written">Written proof <span aria-hidden="true">ⓘ</span></button><span class="scope-tooltip" id="scope-hidden-stages-written" role="tooltip" hidden>Written threshold for populations with at most m exponential stages: the joint distribution of m matched totals identifies the population distribution of stage count and unordered rates, while m−1 can fail. Uniform estimator guarantees assume a positive rate floor.</span></li></ul>
   </div>
   <figure class="lab" id="timing-lab" hidden>
@@ -73,7 +70,7 @@
   </figure>
 </header>
 
-<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+<div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     <a href="#two-populations-with-the-same-single-run-distribution">Two populations with the same single-run distribution</a>
 <a href="#an-exact-observation-threshold">An exact observation threshold</a>
 <a href="#which-deadline-best-separates-the-populations">Which deadline best separates the populations?</a>
@@ -81,7 +78,7 @@
 <a href="#connection-to-existing-work">Connection to existing work</a>
 <a href="#related-result-what-a-checkpoint-changes">Related result: what a checkpoint changes</a>
 <a href="#proof-scope">Proof scope</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose">
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose">
 <h2 id="two-populations-with-the-same-single-run-distribution">Two populations with the same single-run distribution</h2>
 <p>Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Exp}(\lambda)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Exp</span></span><span class="mopen">(</span><span class="mord mathnormal">λ</span><span class="mclose">)</span></span></span></span> for an exponential waiting time with rate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span> and mean <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">1/\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal">λ</span></span></span></span>.</p>
 <ul>
@@ -122,7 +119,6 @@
 <!-- /proof-scope -->
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="../index.html#research">Research index</a>
-    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+<a href="../notes/methods.html#ai-assistance">AI assistance</a>
     <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
 </body></html>

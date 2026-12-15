@@ -78,5 +78,5 @@ id('zero').onclick = () => { mask ^= 1; draw(); };
 id('ones').onclick = () => { mask ^= 2; draw(); };
 id('reverse').onclick = () => { reverse = !reverse; draw(); };
 id('reset').onclick = () => { mask = 1; reverse = false; draw(); };
-board.hidden = id('cases').hidden = document.querySelector('a[href="#cases"]').hidden = false;
+board.hidden = id('cases').hidden = false;
 draw();

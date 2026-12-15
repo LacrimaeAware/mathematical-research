@@ -18,3 +18,16 @@ for (const button of document.querySelectorAll('[data-proof-help]')) {
   button.addEventListener('keydown', event => { if (event.key === 'Escape') { pinned = false; hide(); } });
   document.addEventListener('pointerdown', event => { if (!button.parentElement.contains(event.target)) { pinned = false; hide(); } });
 }
+
+// Keep the section list alongside the text on larger screens. On phones
+// the same list opens on demand without displacing the first argument.
+const sections = document.querySelector('details.contents');
+if (sections) {
+  const compact = matchMedia('(max-width:920px)');
+  const fit = () => {sections.open = !compact.matches;};
+  fit();
+  compact.addEventListener('change',fit);
+  sections.querySelector('nav').addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a') && !event.ctrlKey && !event.metaKey) sections.open = false;
+  });
+}

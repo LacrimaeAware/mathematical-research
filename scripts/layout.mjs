@@ -1,3 +1,4 @@
+import {diagram} from './diagrams.mjs';
 // Shared page structure. Navigation is static, including section links in notes.
 const repo = 'https://github.com/LacrimaeAware/mathematical-research';
 const mark = '<svg viewBox="0 0 38 34" aria-hidden="true" fill="#59dbc8"><circle cx="19" cy="5" r="4"/><circle cx="12" cy="17" r="4"/><circle cx="26" cy="17" r="4"/><circle cx="5" cy="29" r="4"/><circle cx="19" cy="29" r="4" fill="#ffa46d"/><circle cx="33" cy="29" r="4"/></svg>';
@@ -14,16 +15,15 @@ export function mast(note = false) {
   </div></header>`;
 }
 
-export function footer(note = false) {
+export function footer(note = false, slug = '') {
   const base = note ? '../' : '';
   return `<footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
-    <a href="${base}index.html#research">Research index</a>
-    <a href="${base}notes/methods.html#ai-assistance">AI assistance</a>
+${slug==='methods' ? '' : `<a href="${base}notes/methods.html#ai-assistance">AI assistance</a>`}
     <a href="${repo}/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>`;
 }
 
 // Static first frame, coloured by remainder mod 3. All 27 rows are exact integers.
-export function triangle() {
+function triangle() {
   const rows = [];
   for (let n = 0; n < 27; n++) {
     let value = 1;
@@ -36,7 +36,7 @@ export function triangle() {
     rows.push(`<g style="--row:${n}">${row}</g>`);
   }
   return `<figure class="triangle" id="pascal">
-    <figcaption><a href="notes/binomial-residues.html">Pascal’s triangle ↗</a>
+    <figcaption>
       <div class="moduli" role="group" aria-label="Divisor" hidden><span>Modulo</span>
       ${[2,3,5,9].map(n=>`<button type="button" data-mod="${n}" aria-pressed="${n===3}">${n}</button>`).join('')}</div>
     </figcaption>
@@ -60,12 +60,14 @@ export function topicRow(card, slug, i) {
   const tags = card.match(/<ul class="research-tags"[\s\S]*?<\/ul>/)?.[0];
   const preview = card.slice(card.indexOf('</ul>')+5,card.indexOf('</article>'));
   if (!heading || !tags || !preview.includes(`notes/${slug}.html`)) throw Error('Incomplete entry: '+slug);
-  return `${card.slice(0,card.indexOf('>')+1)}
+  const body = preview.replace(/<div class="card-bottom">.*?<\/div>/,'');
+  const attributes = slug==='binomial-residues' ? ' id="pascal"' : '';
+  return `${card.slice(0,card.indexOf('>'))}${attributes}>
     <span class="counter">${String(i+1).padStart(2,'0')}</span>
     <h3><a href="notes/${slug}.html">${heading}</a></h3>
     ${tags}
     <details><summary>Preview<span class="sr-only"> for ${heading}</span></summary>
-    <div class="preview">${preview}</div></details>
+    <div class="preview">${body}</div></details>
   </article>`;
 }
 
@@ -77,13 +79,14 @@ function sectionLinks(html) {
     links.push({id,title});
     return `<h2 id="${id}">${title}</h2>`;
   });
-  const nav = `<nav class="contents" aria-label="On this page"><span>On this page</span>
+  const nav = `<details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
     ${links.map(({id,title}) => `<a href="#${id}">${title}</a>`).join('\n')}
-    <a class="to-top" href="#content">Back to top ↑</a></nav>`;
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details>`;
   return `<div class="reading">${nav}<article class="prose">${updated}</article></div>`;
 }
 
 export function notePage({slug, title, body, demo, tags}) {
+  const pascal = slug==='binomial-residues';
   const operator = slug==='operator-order';
   const raw = body.replace(/^<h1>.*?<\/h1>\s*/, '');
   let lead, note;
@@ -93,10 +96,11 @@ export function notePage({slug, title, body, demo, tags}) {
     note = sectionLinks('<h2 id="proof">Why three corners?</h2>\n' + raw.replace('<!-- operator-demo -->',''));
   } else {
     const first = raw.match(/^<p>[\s\S]*?<\/p>/)?.[0] || '';
+    const drawing = pascal ? triangle() : diagram(slug);
     lead = demo ? demo.replace('<!-- title -->',title)
                       .replace('<!-- tags -->',tags)
                       .replace('<!-- intro -->',first.replace('<p>','<p class="intro">'))
-                : `<header class="note-lead"><h1>${title}</h1>${tags}${first}</header>`;
+                : `<header class="note-lead${drawing?' illustrated':''}${pascal?' binomial':''}"><div class="argument"><h1>${title}</h1>${tags}${first}</div>${drawing}</header>`;
     note = sectionLinks(raw.slice(first.length));
   }
   return `<!doctype html>
@@ -106,12 +110,13 @@ export function notePage({slug, title, body, demo, tags}) {
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
+${pascal ? '<script src="../pascal.js" defer></script>' : ''}
 ${demo ? (operator ? '' : '<link rel="stylesheet" href="../experiments.css">\n') + `<script src="../${slug}.js" defer></script>` : ''}
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 ${mast(true)}
 <main class="frame note" id="content">${lead}
 ${note}</main>
-${footer(true)}
+${footer(true, slug)}
 </body></html>\n`;
 }

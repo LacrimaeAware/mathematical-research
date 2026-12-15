@@ -41,3 +41,5 @@ This calculation concerns a rule that discards paths. A rule that keeps the last
 ## Check the small cubes
 
 The [Python checks](../../scripts/check_examples.py) enumerate every retained subset for one through four bits. Across 65,812 subsets, they compare the rank with twice the count of three-corner squares and check whether every connected component is a subcube. The argument above covers arbitrary dimension.
+
+For a different restriction on operations, see [what shifts and filters can build](operator-rank.md).
