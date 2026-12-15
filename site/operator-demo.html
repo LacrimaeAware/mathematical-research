@@ -1,17 +1,20 @@
-<figure data-flip-demo hidden class="flip-demo">
-  <figcaption>Toggle 00 and 11 to change the routes.</figcaption>
-  <div class="flip-paths">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path class="via-upper" d="M 11 50 L 50 16 L 89 50"/>
-      <path class="via-lower" d="M 11 50 L 50 84 L 89 50"/>
-    </svg>
-    <span class="flip-end from">10<small>Start</small></span>
-    <span class="flip-end to">01<small>End</small></span>
-    <button type="button" data-route="upper" aria-label="Keep 00, left bit first" aria-pressed="true">00<small>Kept</small></button>
-    <button type="button" data-route="lower" aria-label="Keep 11, right bit first" aria-pressed="false">11<small>Excluded</small></button>
-    <span class="flip-way top">Left first</span>
-    <span class="flip-way bottom">Right first</span>
-  </div>
-  <output aria-live="polite"><span></span><small></small></output>
-</figure>
-<script src="../operator-order.js" defer></script>
+<header class="flip-lead">
+<div class="question"><h1>When does the <em>order</em> of two flips matter?</h1>
+<p class="intro">Start at <code id="s0">10</code> and flip each bit once. Either order should take you to <code id="s1">01</code>. What changes if a path stops the moment it enters an excluded state?</p>
+<p class="finding">The order matters for some starting point exactly when <strong>three corners of the square remain.</strong></p>
+<div class="by"><a href="#cases" hidden>Four cases</a><a href="#proof">Proof</a><a href="#check-the-small-cubes">Python checks</a><a href="methods.html#ai-assistance">AI assistance</a></div></div>
+<figure hidden id="board" data-flip-demo aria-label="Two routes between opposite corners"><figcaption><span>Toggle 00 or 11 to change the routes.</span><button type="button" id="reset"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9a7 7 0 1 1 2 6m-2-12v6h6"/></svg>Reset</button></figcaption>
+<div class="diagram">
+<svg viewBox="0 0 600 404" aria-hidden="true">
+<defs><marker id="head" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path fill="#75f4c2" d="M0 0 8 4 0 8Z"/></marker><marker id="halt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 9M1 9 9 1" fill="none" stroke="#ffac87" stroke-width="1.7"/></marker></defs>
+<g id="upper"><path d="M109 176 245 102" class="edge"/><path d="M350 100 483 172" class="edge second"/><text class="word" x="145" y="100" text-anchor="middle" id="name0">Left first</text></g>
+<g id="lower" class="off"><path d="M109 228 245 302" class="edge"/><path d="M350 304 483 232" class="edge second"/><text class="word" x="145" y="320" text-anchor="middle" id="name1">Right first</text></g>
+</svg>
+<div class="node from"><span id="a">10</span><small>Start</small></div>
+<button class="node" type="button" id="zero" aria-label="Keep state 00" aria-pressed="true">00<small>Kept</small></button>
+<button class="node" type="button" id="ones" aria-label="Keep state 11" aria-pressed="false">11<small>Excluded</small></button>
+<div class="node to"><span id="b">01</span><small>End</small></div>
+<div class="status" aria-live="polite" aria-atomic="true"><span id="verdict">Left flip first</span><code id="trace">10 → 00 → 01</code></div></div>
+<div class="actions"><output id="total">3 states · Rank 2</output><button id="reverse" type="button"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 7h17l-5-5M20 15H3l5 5"/></svg>Reverse direction</button></div></figure>
+</header>
+<section id="cases" class="proof" hidden><div><h2>Which routes survive?</h2><p>Keep the endpoints fixed and choose which intermediate states remain. With just one route open, reversing direction changes which bit must flip first.</p></div><div class="cases" id="options" role="group" aria-label="Set the two intermediate states"></div></section>

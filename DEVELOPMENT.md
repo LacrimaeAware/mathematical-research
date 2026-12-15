@@ -22,11 +22,11 @@ Edit the homepage in `site/index.html`, its styles in `site/style.css`, and the 
 
 The worked examples link to two supporting notes, [operator order](site/summaries/operator-order.md) and [factorial products](site/summaries/factorial-products.md), plus the existing hidden-stages summary. The build inserts the optional interactive diagram from `site/operator-demo.html` into the operator note. The explanation and proof remain readable without JavaScript.
 
-The public page has one subject filter. Each card carries proof labels explained on hover, focus or tap.
+The index uses one subject filter. Each row links straight to its note, with an expandable summary and proof labels explained on hover, focus or tap. The shared masthead, contents navigation, directory and initial Pascal diagram come from `scripts/layout.mjs`. The browser script in `site/pascal.js` changes the divisor and highlights column 7.
 
 Each metadata entry must match exactly one `data-research` card and summary page. The build generates proof badges and `RESEARCH.md` from the same snapshot. Topic scope paragraphs marked `proof-scope` are synchronized too. `README.md` is the repository front page; `media/portfolio-preview.jpg` is a screenshot of the site.
 
-The `subject` URL parameter preserves the selection on reload and supports links to an area of mathematics. Without JavaScript, all cards remain readable.
+The `subject` URL parameter preserves the selection on reload and supports links to an area of mathematics. Without JavaScript, all topics and the initial Pascal diagram remain readable.
 
 ## Publish the presentation
 

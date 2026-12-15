@@ -1,5 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Measuring how a rare event can disappear · LacrimaeAware</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../vendor/katex.min.css"><script src="../proof-tags.js" defer></script></head><body><main class="note"><a class="back" href="../index.html">← Mathematical investigations</a><h1>Measuring how a rare event can disappear</h1>
-<p>If two events each occur 10% of the time, independence gives a 1% chance of both occurring. Keeping both individual rates fixed, it takes a change of exactly <strong>2% in total variation distance</strong> to bring the joint probability to zero.</p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring how a rare event can disappear · Mathematical investigations</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../vendor/katex.min.css">
+<script src="../proof-tags.js" defer></script>
+
+</head><body>
+<a class="skip" href="#content">Skip to the study</a>
+<header class="mast"><div class="frame">
+    <a class="identity" href="../index.html"><svg viewBox="0 0 38 34" aria-hidden="true" fill="#59dbc8"><circle cx="19" cy="5" r="4"/><circle cx="12" cy="17" r="4"/><circle cx="26" cy="17" r="4"/><circle cx="5" cy="29" r="4"/><circle cx="19" cy="29" r="4" fill="#ffa46d"/><circle cx="33" cy="29" r="4"/></svg><span>Mathematical investigations</span></a>
+    <nav aria-label="Main">
+      <a href="../index.html#research">Index</a>
+      <a href="../notes/methods.html">Methods</a>
+      <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div></header>
+<main class="frame note" id="content"><header class="note-lead"><h1>Measuring how a rare event can disappear</h1><p>If two events each occur 10% of the time, independence gives a 1% chance of both occurring. Keeping both individual rates fixed, it takes a change of exactly <strong>2% in total variation distance</strong> to bring the joint probability to zero.</p></header>
+<div class="reading"><nav class="contents" aria-label="On this page"><span>On this page</span>
+    <a href="#unequal-event-rates">Unequal event rates</a>
+<a href="#why-joint-estimates-matter">Why joint estimates matter</a>
+    <a class="to-top" href="#content">Back to top ↑</a></nav><article class="prose">
 <p>The four outcomes show where the probability goes.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
 <thead>
@@ -31,9 +52,14 @@
 </tr>
 </tbody></table></div>
 <p>The probability of <strong>exactly one</strong> event rises from 18% to 20%. That accounts for the full distance, since only the two middle rows gain probability.</p>
-<h2>Unequal event rates</h2>
+<h2 id="unequal-event-rates">Unequal event rates</h2>
 <p>Let the individual probabilities be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span>, with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mi>β</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha+\beta\le1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. These rates and the requirement that the events never coincide determine the joint distribution of their two indicators. Its total variation distance from independence is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>α</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">2\alpha\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span>. Total variation is the largest difference in probability that two distributions assign to the same event.</p>
 <p>The mutual information of the two indicators under this distribution is asymptotic to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> as both rates tend to zero, using natural logarithms.</p>
-<h2>Why joint estimates matter</h2>
+<h2 id="why-joint-estimates-matter">Why joint estimates matter</h2>
 <p>A dependence estimate that allows an error of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>α</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">2\alpha\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span></span></span> in total variation can be consistent with a joint probability of zero. The distinction between individual and simultaneous conditions also arises in sieve problems involving prime pairs. <a href="https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/">Terence Tao’s sieve-theory notes</a></p>
-<p class="note-footer">LacrimaeAware · <a href="../index.html">Back to research</a> · <a href="methods.html#ai-assistance">AI assistance</a></p></main></body></html>
+</article></div></main>
+<footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
+    <a href="../index.html#research">Research index</a>
+    <a href="../notes/methods.html#ai-assistance">AI assistance</a>
+    <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
+</body></html>

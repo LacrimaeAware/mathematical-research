@@ -1,17 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mathematical investigations · LacrimaeAware</title><meta name="description" content="Summaries of mathematical questions, worked examples and computational experiments, with notes on proof scope."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="vendor/katex.min.css"><script src="filters.js" defer></script><script src="proof-tags.js" defer></script></head>
-<body><a class="skip" href="#research">Skip to research</a>
-<header class="mast"><a class="identity" href="https://github.com/LacrimaeAware">LacrimaeAware <span>/ Mathematics</span></a><nav aria-label="Main"><a href="#research">Research</a><a href="notes/methods.html">Methods</a></nav></header>
-<main>
-<section class="intro"><div><h1>Mathematical<br> <em>investigations.</em></h1><p class="lead">Number theory, algebra, geometry and statistical inference.</p></div><aside class="context" id="workflow"><p class="eyebrow">WORKED EXAMPLES</p>
-<div class="example-links">
-<a href="notes/operator-order.html">When does the order of two flips matter?</a>
-<a href="notes/hidden-stages.html">When is one measurement too few?</a>
-<a href="notes/factorial-products.html">When does a factorial congruence break?</a>
-</div><a class="other-questions" href="notes/research-workflow.html">Current questions <span aria-hidden="true">↗</span></a></aside></section>
-<div class="section-title" id="research"><h2>Selected research</h2><span id="research-count" role="status" aria-live="polite" aria-atomic="true"><!-- research-count --></span></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematical investigations · LacrimaeAware</title>
+<meta name="description" content="Explore bit flips, Pascal’s triangle and hidden waiting times with interactive examples, written arguments and reproducible checks.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<script src="filters.js" defer></script>
+<script src="proof-tags.js" defer></script>
+<script src="pascal.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+<!-- mast -->
+<main class="frame" id="content">
+<section class="home-lead">
+  <div class="home-intro">
+    <h1>Mathematical<br><em>investigations</em></h1>
+    <p class="lead">Questions in algebra, number theory and probability, from small examples to general results.</p>
+    <nav class="examples" id="workflow" aria-label="Worked examples">
+      <h2>Worked examples</h2>
+      <a href="notes/operator-order.html">When does the order of two flips matter?</a>
+      <a href="notes/hidden-stages.html">What can a second observation reveal?</a>
+      <a href="notes/factorial-products.html">When does a factorial congruence break?</a>
+    </nav>
+  </div>
+  <!-- pascal -->
+</section>
+<section id="research" aria-labelledby="directory-title">
+<div class="section-title"><h2 id="directory-title">Research index</h2><span id="research-count" role="status" aria-live="polite" aria-atomic="true"><!-- research-count --></span></div>
 <!-- research-filters -->
-
 <section class="research-grid" id="research-list" aria-label="Research summaries">
 <article class="card" data-research="convolution-stability"><div class="card-label"><span>01 / CONVOLUTION</span><span class="status">Stability theorem</span></div><h3>When does combining two draws leave a distribution almost unchanged?</h3><p>Multiplying two independent draws from the uniform distribution on a finite subgroup gives the same distribution back. A stability theorem bounds how close a probability law must be to a subgroup law when this property holds approximately.</p><div class="card-bottom"><a href="notes/convolution-stability.html">Distance to an exactly stable distribution ↗</a></div></article>
 <article class="card" data-research="binomial-residues"><div class="card-label"><span>03 / BINOMIAL COEFFICIENTS</span><span class="status">Density theorem</span></div><h3>Which columns of Pascal’s triangle reach every remainder?</h3><p>Fix a prime and follow one column down Pascal’s triangle. For almost every choice of column, its entries reach every remainder modulo every power of that prime.</p><div class="card-bottom"><a href="notes/binomial-residues.html">Remainders modulo prime powers ↗</a></div></article>
@@ -29,6 +48,15 @@
 <article class="card" data-research="matching-stability"><div class="card-label"><span>11 / BOUNDARY STABILITY</span><span class="status">Matching theorem</span></div><h3>Matching boundaries even when they cancel.</h3><p>Crossing two identical decision boundaries changes a binary answer twice, cancelling the effect. For an even number of boundaries with bounded offsets and Gaussian inputs, the less often their combined answer departs from a constant, the more closely they can be matched in pairs.</p><div class="mini result-panel"><span class="result-label">Error in cancellation controls error in matching</span><strong class="result-math" data-math="D\le C(k,T)\,\Delta"></strong><p>A linear guarantee through boundary collisions, independent of the surrounding dimension.</p></div><div class="card-bottom"><a href="notes/matching-stability.html">The matching guarantee ↗</a></div></article>
 
 </section>
+
 <div class="research-empty" id="research-empty" hidden><p>No research topics match these filters.</p><button type="button">Reset filters</button></div>
-<footer><div><strong>LacrimaeAware</strong><p>Full research proofs and Lean files are kept separately. <a href="notes/methods.html">Proof labels and AI assistance</a></p></div><div><a href="https://github.com/LacrimaeAware/mathematical-research">Repository on GitHub ↗</a></div></footer>
-</main></body></html>
+</section>
+<nav class="supplement" aria-label="Further reading">
+<a href="notes/limits-of-evidence.html">What marginal probabilities leave out</a>
+<a href="notes/noisy-boundary-recovery.html">Recovering boundaries with label noise</a>
+<a href="notes/research-workflow.html">Open questions</a>
+</nav>
+</main>
+<!-- footer -->
+</body>
+</html>

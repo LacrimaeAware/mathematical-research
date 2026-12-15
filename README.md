@@ -6,6 +6,6 @@ Other worked examples cover [what paired observations reveal](site/summaries/hid
 
 **[Explore the portfolio →](https://lacrimaeaware.github.io/mathematical-research/)** · [Research index](RESEARCH.md) · [Current questions](site/summaries/research-workflow.md)
 
-[![Mathematical investigations portfolio](media/portfolio-preview.jpg?v=20261118)](https://lacrimaeaware.github.io/mathematical-research/)
+[![Mathematical investigations portfolio](media/portfolio-preview.jpg?v=20261215)](https://lacrimaeaware.github.io/mathematical-research/)
 
 [Proof labels and AI assistance](site/summaries/methods.md) · [Reproduce the calculations](scripts/check_examples.py) · [Build the site](DEVELOPMENT.md)

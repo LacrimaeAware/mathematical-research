@@ -1,3 +1,4 @@
+import {mast, footer, triangle, topicRow, notePage} from './layout.mjs';
 import {readFile, writeFile, mkdir, cp, rm} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -52,13 +53,17 @@ index=index.replace(/<article\b[^>]*data-research="([^"]+)"[^>]*>[\s\S]*?<\/h3>/
 if(found.size !== Object.keys(research.entries).length) throw new Error('Research metadata and cards do not match');
 // Use the register's order for both the homepage and research index.
 const cards = new Map([...index.matchAll(/<article\b[^>]*data-research="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)].map(match => [match[1], match[0]]));
-const orderedCards = Object.keys(research.entries).map((slug, i) => cards.get(slug).replace(/(<div class="card-label"><span>)\d+ \/ /, `$1${String(i + 1).padStart(2,'0')} / `)).join('\n');
+const orderedCards = Object.keys(research.entries).map((slug, i) => topicRow(cards.get(slug),slug,i)).join('\n');
 index=index.replace(/(<section class="research-grid"[^>]*>)[\s\S]*?(<\/section>)/, `$1\n${orderedCards}\n$2`);
-index=index.replace('<!-- research-filters -->',filters)
+index=index.replace('<!-- mast -->',mast())
+  .replace('<!-- footer -->',footer())
+  .replace('<!-- pascal -->',triangle())
+  .replace('<!-- research-filters -->',filters)
   .replace('<!-- research-count -->',`${found.size} research topics`)
   .replace(/data-math="([^"]*)"><\/(strong|span)>/g,(_,tex,tag)=>`>${math(tex,false)}</${tag}>`);
 await writeFile(path.join(out,'index.html'),index);
 await cp(path.join(root,'site/style.css'),path.join(out,'style.css'));
+await cp(path.join(root,'site/pascal.js'),path.join(out,'pascal.js'));
 await cp(path.join(root,'site/filters.js'),path.join(out,'filters.js'));
 await cp(path.join(root,'site/proof-tags.js'),path.join(out,'proof-tags.js'));
 await mkdir(path.join(out,'workflow'),{recursive:true});
@@ -80,10 +85,11 @@ for(const slug of [...Object.keys(research.entries),...supportingPages]){
   const title=source.split('\n')[0].replace(/^# /,'').trim();
   let body=marked.parse(source).replace(/<table>/g,'<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>').replace(/<\/table>/g,'</table></div>');
   body=body.replaceAll('href="../../scripts/check_examples.py"','href="../check_examples.py"');
-  if(slug === 'operator-order') body=body.replace('<!-- operator-demo -->',operatorDemo);
-  if(research.entries[slug]) body=body.replace('</h1>','</h1>'+renderTags(research.entries[slug], slug));
+  const tags = research.entries[slug] ? renderTags(research.entries[slug],slug) : '';
   body=body.replace(/href="([\w-]+)\.md(?=["#])/g, (match, target) => Object.hasOwn(research.entries,target) || supportingPages.includes(target) ? `href="${target}.html` : match);
-  await writeFile(path.join(out,'notes',`${slug}.html`),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} · LacrimaeAware</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../vendor/katex.min.css"><script src="../proof-tags.js" defer></script></head><body><main class="note"><a class="back" href="../index.html">← Mathematical investigations</a>${body}<p class="note-footer">LacrimaeAware · <a href="../index.html">Back to research</a> · <a href="methods.html#ai-assistance">AI assistance</a></p></main></body></html>`);
+  await writeFile(path.join(out,'notes',`${slug}.html`),notePage({
+    slug, title: escapeHtml(title), body, demo: operatorDemo, tags
+  }));
 }
 const rows=await Promise.all(Object.entries(research.entries).map(async ([slug,entry])=>{
     const title=(await readFile(path.join(root,'site/summaries',`${slug}.md`),'utf8')).split('\n')[0].replace(/^# /,'').trim();
