@@ -1,8 +1,8 @@
 # Mathematical investigations
 
-How can checking an intermediate state make two bit flips depend on order? [Try the four-state example](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) or [read the proof](site/summaries/operator-order.md).
+Can a short interval have high rank? [Move the rank slider](https://lacrimaeaware.github.io/mathematical-research/notes/operator-rank.html) to see how well a low-rank matrix can reproduce a pattern of 100 marks. [Read the argument](site/summaries/operator-rank.md).
 
-Other worked examples cover [what paired observations reveal](site/summaries/hidden-stages.md) and [when a factorial congruence breaks](site/summaries/factorial-products.md).
+Other worked examples cover [what paired observations reveal](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html), [how a missing state changes the order of two flips](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) and [when a factorial congruence breaks](site/summaries/factorial-products.md).
 
 **[Explore the portfolio →](https://lacrimaeaware.github.io/mathematical-research/)** · [Research index](RESEARCH.md) · [Current questions](site/summaries/research-workflow.md)
 

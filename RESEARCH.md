@@ -2,7 +2,7 @@
 
 [Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)
 
-Worked examples · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)
+Worked examples · [Operator composition and rank](site/summaries/operator-rank.md) · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)
 
 | Research | Result or question | Proof status |
 |---|---|---|

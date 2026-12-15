@@ -2,7 +2,7 @@
 
 ## Calculations
 
-The [Python checks](../../scripts/check_examples.py) enumerate every subset of the one- through four-bit cubes, test the factorial calculation on primes through 5,000 and compare deadline choices. The script uses only the standard library. These finite checks complement the arguments below.
+The [Python checks](../../scripts/check_examples.py) test [matrix rank and composition](operator-rank.md), enumerate every subset of the one- through four-bit cubes, test the factorial calculation on primes through 5,000 and compare deadline choices. The script uses only the standard library. These finite checks complement the arguments below.
 
 ## What the proof labels cover
 
@@ -16,4 +16,4 @@ The portfolio presents summaries and selected calculations. The [bit-flip argume
 
 <h2 id="ai-assistance">AI assistance</h2>
 
-I use AI for derivations, literature comparisons, code and editing. The bit-flip example and its extension to more bits were developed with AI assistance. The labels describe the checks on each claim.
+I use AI for derivations, literature comparisons, code and editing. The operator questions grew out of my sketches of shifts and repeated operations. The interval calculation, bit-flip argument, waiting-time derivations and interactive demonstrations were developed with AI assistance.

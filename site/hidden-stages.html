@@ -1,0 +1,55 @@
+<header class="flip-lead experiment">
+  <div class="question">
+    <h1><!-- title --></h1>
+    <!-- intro -->
+    <p class="finding">The covariance of paired times is <strong>zero in A and ¼ in B.</strong> Raising each stage rate by one reveals a difference in completion times, too.</p>
+    <div class="by">
+      <a href="#two-populations-with-the-same-single-run-distribution">Why pairing works</a>
+      <a href="#which-deadline-best-separates-the-populations">Best deadline</a>
+      <a href="#an-exact-observation-threshold">General result</a>
+    </div>
+    <!-- tags -->
+  </div>
+  <figure class="lab" id="timing-lab" hidden>
+    <figcaption>Rate change per stage
+      <span class="switches" role="group" aria-label="Increase in rate for every stage">
+        <button type="button" data-boost="0" aria-pressed="false">None</button>
+        <button type="button" data-boost="1" aria-pressed="true">+1</button>
+        <button type="button" data-boost="2" aria-pressed="false">+2</button>
+      </span>
+    </figcaption>
+    <div class="curves">
+      <svg id="curves" viewBox="0 0 460 252" role="img" aria-label="Probability of completion by each deadline">
+        <g class="axis">
+          <path d="M54 16H440M54 114H440M54 212H440"/>
+          <text x="25" y="16">100%</text>
+          <text x="25" y="114">50%</text>
+          <text x="25" y="212">0%</text>
+          <text x="54" y="232">0</text><text x="150.5" y="232">0.5</text>
+          <text x="247" y="232">1</text><text x="343.5" y="232">1.5</text>
+          <text x="440" y="232">2</text>
+        </g>
+        <path id="difference"/>
+        <path id="curve-a"/>
+        <path id="curve-b"/>
+        <path id="deadline-line"/>
+        <circle id="dot-a" r="6"/>
+        <circle id="dot-b" r="4"/>
+      </svg>
+    </div>
+    <div class="curve-legend">
+      <span>Finished by deadline</span>
+      <span class="curve-a">A <b id="prob-a"></b></span>
+      <span class="curve-b">B <b id="prob-b"></b></span>
+    </div>
+    <div class="lever">
+      <label for="deadline">Deadline <b id="current-deadline"></b></label>
+      <input id="deadline" type="range" min="0" max="2" value=".69" step=".001">
+      <span>2</span>
+    </div>
+    <div class="curve-choices">
+      <output id="prob-gap" for="deadline"></output>
+      <button type="button" id="optimal">Maximize gap</button>
+    </div>
+  </figure>
+</header>

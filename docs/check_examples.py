@@ -1,6 +1,58 @@
 """Finite checks for the worked calculations. No third-party packages needed."""
 from itertools import combinations
 from math import comb, cos, exp, gcd, isclose, isqrt, log, pi, prod, sin, sqrt
+from random import Random
+
+
+def check_interval_rank():
+    # Each nonzero column is a coordinate vector. Its dot product with
+    # another such column is one exactly when the row indices coincide.
+    for a,b,start,length in [(5,7,0,5), (7,11,13,6), (8,9,69,7),
+                             (101,103,10000,100)]:
+        target = [(n%a,n%b) for n in range(start,start+length)]
+        columns = {j:i for i,j in target}
+        assert len(columns) == length
+        assert all((columns[j]==columns[k]) == (j==k)
+                   for j in columns for k in columns)
+        for r in range(length+1):
+            retained = set(target[:r])
+            squared_error = sum((1-int(cell in retained))**2 for cell in target)
+            assert squared_error == length-r
+            if (length,r) == (100,10):
+                assert squared_error/length == 0.9
+    print("Intervals: four identity Gram matrices and all rank budgets checked")
+
+
+def check_products():
+    # Compare one-dimensional shifts and local gates against applying
+    # the same operations separately to the two residue coordinates.
+    rng = Random(20260904)
+    a,b = 5,7
+    excluded = (0,a-2), (0,b-2)
+
+    def factor(x,m,removed,word):
+        for step in word:
+            if step == 0 and x in removed:
+                return None
+            x = (x+step)%m
+        return x
+
+    for _ in range(150):
+        word = rng.choices([-1,0,1], k=20)
+        for initial in range(a*b):
+            n = initial
+            x = factor(n%a,a,excluded[0],word)
+            y = factor(n%b,b,excluded[1],word)
+            expected = None if x is None or y is None else (x,y)
+            for step in word:
+                if step == 0 and (n%a in excluded[0] or n%b in excluded[1]):
+                    observed = None
+                    break
+                n = (n+step)%(a*b)
+            else:
+                observed = (n%a,n%b)
+            assert observed == expected
+    print("Composition: 150 sequences of 20 operations at all 35 starting points")
 
 
 def components_are_cubes(states, bits):
@@ -74,6 +126,10 @@ def check_factorials():
 
 
 def check_waiting_times():
+    # Independent conditional repeats have covariance equal to the
+    # variance of the two type-specific means.
+    assert ((0.5-1)**2 + (1.5-1)**2)/2 == 0.25
+    assert isclose((1/3 + (1/2+1/3))/2, 7/12)
     def gap(t, boost):
         a = boost + 1
         # Survival of a sum of two exponentials with rates a, a+1.
@@ -90,7 +146,7 @@ def check_waiting_times():
             assert isclose(gap(t, q), q/2 * exp(-(1+q)*t) * (1 - exp(-t)))
             assert gap(t, q) <= gap(best_t, q) + 1e-13
             assert gap(t, q) <= gap(t, 1/t) + 1e-13
-    print("Waiting times: deadline and boost optima checked on 2,400 pairs")
+    print("Waiting times: matched covariance, deadline and boost optima checked on 2,400 pairs")
 
 
 def check_examples():
@@ -114,6 +170,8 @@ def check_examples():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Checks require assertions enabled.")
+    check_interval_rank()
+    check_products()
     check_cubes()
     check_factorials()
     check_waiting_times()

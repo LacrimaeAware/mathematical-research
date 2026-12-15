@@ -76,8 +76,12 @@ await cp(path.join(root,'node_modules/katex/dist/fonts'),path.join(out,'vendor/f
 await cp(path.join(root,'node_modules/katex/LICENSE'),path.join(out,'vendor/KATEX-LICENSE.txt'));
 await cp(path.join(root,'site/operator-order.js'),path.join(out,'operator-order.js'));
 await cp(path.join(root,'scripts/check_examples.py'),path.join(out,'check_examples.py'));
-const operatorDemo = await readFile(path.join(root,'site/operator-demo.html'),'utf8');
-const supportingPages = ['methods','research-workflow','limits-of-evidence','noisy-boundary-recovery','operator-order','factorial-products'];
+const demos = new Map([['operator-order', 'operator-demo'], ['operator-rank', 'operator-rank'], ['hidden-stages', 'hidden-stages']]);
+await cp(path.join(root,'site/experiments.css'),path.join(out,'experiments.css'));
+for (const slug of ['operator-rank','hidden-stages']) {
+  await cp(path.join(root,'site',slug+'.js'),path.join(out,slug+'.js'));
+}
+const supportingPages = ['methods','research-workflow','limits-of-evidence','noisy-boundary-recovery','operator-order','operator-rank','factorial-products'];
 for(const slug of [...Object.keys(research.entries),...supportingPages]){
   let source=(await readFile(path.join(root,'site/summaries',`${slug}.md`),'utf8')).replace(/\r\n?/g,'\n');
   source=source.replace(/<!-- proof-scope:([\w-]+) -->[\s\S]*?<!-- \/proof-scope -->/g, (_, key) => `<!-- proof-scope:${key} -->\n${research.entries[key].scope}\n<!-- /proof-scope -->`);
@@ -87,15 +91,16 @@ for(const slug of [...Object.keys(research.entries),...supportingPages]){
   body=body.replaceAll('href="../../scripts/check_examples.py"','href="../check_examples.py"');
   const tags = research.entries[slug] ? renderTags(research.entries[slug],slug) : '';
   body=body.replace(/href="([\w-]+)\.md(?=["#])/g, (match, target) => Object.hasOwn(research.entries,target) || supportingPages.includes(target) ? `href="${target}.html` : match);
+  const demo=demos.has(slug) ? await readFile(path.join(root,'site',demos.get(slug)+'.html'),'utf8') : '';
   await writeFile(path.join(out,'notes',`${slug}.html`),notePage({
-    slug, title: escapeHtml(title), body, demo: operatorDemo, tags
+    slug, title: escapeHtml(title), body, demo, tags
   }));
 }
 const rows=await Promise.all(Object.entries(research.entries).map(async ([slug,entry])=>{
     const title=(await readFile(path.join(root,'site/summaries',`${slug}.md`),'utf8')).split('\n')[0].replace(/^# /,'').trim();
     return `| [${title}](site/summaries/${slug}.md) | ${entry.brief} | ${entry.proof.map(key=>research.proofStatuses[key]).join(' · ')} |`;
 }));
-await writeFile(path.join(root,'RESEARCH.md'), `# Research index\n\n[Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)\n\nWorked examples · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)\n\n| Research | Result or question | Proof status |\n|---|---|---|\n${rows.join('\n')}\n\nFull research proofs and Lean files are kept separately. [Proof labels and AI assistance](site/summaries/methods.md)\n`);
+await writeFile(path.join(root,'RESEARCH.md'), `# Research index\n\n[Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)\n\nWorked examples · [Operator composition and rank](site/summaries/operator-rank.md) · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)\n\n| Research | Result or question | Proof status |\n|---|---|---|\n${rows.join('\n')}\n\nFull research proofs and Lean files are kept separately. [Proof labels and AI assistance](site/summaries/methods.md)\n`);
 await writeFile(path.join(out,'.nojekyll'),'');
 console.log(`Built the overview and ${Object.keys(research.entries).length + supportingPages.length} notes in dist/.`);
 

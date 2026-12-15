@@ -20,7 +20,7 @@ Edit the homepage in `site/index.html`, its styles in `site/style.css`, and the 
 
 `site/research.json` supplies the topic order, subject filters and proof descriptions. A standalone checkout builds this committed snapshot. Maintainers can set `RESEARCH_REGISTRY_TOOL` to a local exporter script; the build then refreshes the snapshot before rendering and stops if export fails.
 
-The worked examples link to two supporting notes, [operator order](site/summaries/operator-order.md) and [factorial products](site/summaries/factorial-products.md), plus the existing hidden-stages summary. The build inserts the optional interactive diagram from `site/operator-demo.html` into the operator note. The explanation and proof remain readable without JavaScript.
+The worked examples link to [operator rank](site/summaries/operator-rank.md), [operator order](site/summaries/operator-order.md), [hidden stages](site/summaries/hidden-stages.md) and [factorial products](site/summaries/factorial-products.md). The build inserts optional interactive diagrams from `site/operator-rank.html`, `site/operator-demo.html` and `site/hidden-stages.html`. The explanations remain readable without JavaScript.
 
 The index uses one subject filter. Each row links straight to its note, with an expandable summary and proof labels explained on hover, focus or tap. The shared masthead, contents navigation, directory and initial Pascal diagram come from `scripts/layout.mjs`. The browser script in `site/pascal.js` changes the divisor and highlights column 7.
 

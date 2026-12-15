@@ -1,0 +1,37 @@
+<header class="flip-lead experiment">
+  <div class="question">
+    <h1><!-- title --></h1>
+    <!-- intro -->
+    <p class="finding">Mark 100 consecutive integers on a 101 × 103 grid. Even the best rank-10 fit has <strong>90% relative squared error.</strong></p>
+    <div class="by">
+      <a href="#five-marks-five-directions">Small example</a>
+      <a href="#what-repeated-operations-can-build">Operator composition</a>
+      <a href="#reproduce-the-calculation">Python checks</a>
+    </div>
+  </div>
+  <figure class="lab" id="rank-lab" hidden>
+    <figcaption>Grid size
+      <span class="switches" role="group" aria-label="Choose grid dimensions">
+        <button type="button" data-grid="0" aria-pressed="true">5 × 7</button>
+        <button type="button" data-grid="1" aria-pressed="false">7 × 11</button>
+        <button type="button" data-grid="2" aria-pressed="false">8 × 9</button>
+        <button type="button" data-grid="3" aria-pressed="false">101 × 103</button>
+      </span>
+    </figcaption>
+    <div class="rank-demo">
+      <svg id="matrix" viewBox="0 0 320 320" role="img" aria-label="Interval matrix"></svg>
+      <div class="matrix-key">
+        <p><span id="interval"></span><span id="places"></span></p>
+        <p class="kept"><span id="kept"></span> kept</p>
+        <p class="lost"><span id="lost"></span> omitted</p>
+        <p class="error">Relative squared error<strong id="error"></strong></p>
+      </div>
+    </div>
+    <div class="lever">
+      <label for="rank">Rank <b id="current-rank"></b></label>
+      <input type="range" id="rank" min="0" max="5" value="2">
+      <span id="limit"></span>
+    </div>
+    <span id="rank-result" class="sr-only" role="status"></span>
+  </figure>
+</header>

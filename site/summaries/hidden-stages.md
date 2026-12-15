@@ -1,14 +1,6 @@
 # How many repeats reveal hidden stages?
 
-Suppose a task finishes after several hidden waiting stages. Only the total time is visible, and different members of the population have different stage counts and speeds. Can repeated observations reveal the hidden population and predict what happens when every stage speeds up?
-
-## An exact observation threshold
-
-Suppose each individual has **at most $m$ independent exponential stages**, where the bound $m\ge2$ is known. In a matched group, the runs are independent conditional on the individual’s stage count and rates, which stay fixed across runs. The population joint distribution of $m$ matched totals uniquely determines the population distribution of stage counts and unordered rates.
-
-With $m-1$ runs per individual, two populations can have exactly the same distribution of observations. After the same positive increase in every stage rate, they can give different probabilities of finishing by any given positive deadline.
-
-For a population with at most two stages, this means measuring each individual twice and keeping the pairing. Even the exact distribution of unpaired totals can leave the response to a rate increase undetermined.
+Two populations have identical waiting-time distributions on a single run. In A, everyone completes a single stage. In B, half the people need two stages. Can a second run from the same person reveal the difference?
 
 ## Two populations with the same single-run distribution
 
@@ -36,6 +28,14 @@ Averaging this with the one-stage density $2e^{-2t}$ gives $e^{-t}$, exactly the
 The deadline predictions differ too. After the increase, the two-stage density is $6(e^{-2t}-e^{-3t})$. Averaging it with $3e^{-3t}$ and integrating from $t$ to infinity gives the probability that B is still waiting at time $t$. It exceeds A’s probability $e^{-2t}$ by $(e^{-2t}-e^{-3t})/2$, which is positive for every $t>0$. At $t=\log 2$, A has a $3/4$ chance of finishing by the deadline and B has an $11/16$ chance.
 
 This calculation illustrates why one run can be insufficient. The general theorem concerns what the full joint distribution of matched runs determines.
+
+## An exact observation threshold
+
+Suppose each individual has **at most $m$ independent exponential stages**, where the bound $m\ge2$ is known. In a matched group, the runs are independent conditional on the individual’s stage count and rates, which stay fixed across runs. The population joint distribution of $m$ matched totals uniquely determines the population distribution of stage counts and unordered rates.
+
+With $m-1$ runs per individual, two populations can have exactly the same distribution of observations. After the same positive increase in every stage rate, they can give different probabilities of finishing by any given positive deadline.
+
+For a population with at most two stages, this means measuring each individual twice and keeping the pairing. The threshold concerns the full population distribution. A single pair of observed times cannot identify an entire population.
 
 ## Which deadline best separates the populations?
 

@@ -93,7 +93,10 @@ export function notePage({slug, title, body, demo, tags}) {
     note = sectionLinks('<h2 id="proof">Why three corners?</h2>\n' + raw.replace('<!-- operator-demo -->',''));
   } else {
     const first = raw.match(/^<p>[\s\S]*?<\/p>/)?.[0] || '';
-    lead = `<header class="note-lead"><h1>${title}</h1>${tags}${first}</header>`;
+    lead = demo ? demo.replace('<!-- title -->',title)
+                      .replace('<!-- tags -->',tags)
+                      .replace('<!-- intro -->',first.replace('<p>','<p class="intro">'))
+                : `<header class="note-lead"><h1>${title}</h1>${tags}${first}</header>`;
     note = sectionLinks(raw.slice(first.length));
   }
   return `<!doctype html>
@@ -103,7 +106,7 @@ export function notePage({slug, title, body, demo, tags}) {
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
-${operator?'<script src="../operator-order.js" defer></script>':''}
+${demo ? (operator ? '' : '<link rel="stylesheet" href="../experiments.css">\n') + `<script src="../${slug}.js" defer></script>` : ''}
 </head><body>
 <a class="skip" href="#content">Skip to the study</a>
 ${mast(true)}
