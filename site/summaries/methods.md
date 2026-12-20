@@ -16,4 +16,4 @@ The portfolio presents summaries and selected calculations. The [bit-flip argume
 
 <h2 id="ai-assistance">AI assistance</h2>
 
-I use AI for derivations, literature comparisons, code and editing. The operator questions grew out of my sketches of shifts and repeated operations. The interval calculation, bit-flip argument, waiting-time derivations and interactive demonstrations were developed with AI assistance.
+I use AI for derivations, literature comparison, code and editing.
