@@ -19,8 +19,8 @@
   </div></header>
 <main class="frame note" id="content"><header class="flip-lead">
 <div class="question"><h1>When does the <em>order</em> of two flips matter?</h1>
-<p class="intro">Start at <code id="s0">10</code> and flip each bit once. Either order should take you to <code id="s1">01</code>. What changes if a path stops the moment it enters an excluded state?</p>
-<p class="finding">The order matters for some starting point exactly when <strong>three corners of the square remain.</strong></p>
+<p class="intro">Start at <code id="s0">10</code> and flip each bit once. Both routes lead to <code id="s1">01</code>, but a blocked corner stops any route that passes through it.</p>
+<p class="finding">The order can change the outcome exactly when <strong>three corners remain.</strong></p>
 </div>
 <figure hidden id="board" data-flip-demo aria-label="Two routes between opposite corners"><figcaption><span>Toggle 00 or 11 to change the routes.</span><button type="button" id="reset"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9a7 7 0 1 1 2 6m-2-12v6h6"/></svg>Reset</button></figcaption>
 <div class="diagram">
@@ -46,7 +46,7 @@
 <a href="#check-the-small-cubes">Check the small cubes</a>
     <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose"><h2 id="proof">Why three corners?</h2>
 <p>Start at <strong>10</strong>. Flip the left bit and then the right bit. Reverse the order and the result is still <strong>01</strong>. Now discard a path as soon as it visits <strong>11</strong>. The first order passes through <strong>00</strong> and survives. The second stops at <strong>11</strong>.</p>
-<p>The timing of the check matters. If we inspect only the final state, both paths pass. Checking after each flip lets the intermediate state decide the outcome.</p>
+<p>If we checked only the destination, both paths would reach <strong>01</strong>. Checking after each flip makes the route matter.</p>
 <h2 id="which-starting-states-reveal-the-difference">Which starting states reveal the difference?</h2>
 <p>Return to the initial setup, with only <strong>11</strong> excluded. Starting at <strong>01</strong> also distinguishes the two orders. Starting at <strong>00</strong> tells us nothing, since both paths end at the excluded state. Even on this tiny square, the choice of starting point matters.</p>
 <p>There is an exact test for any number of bits. Choose two distinct positions to flip and fix all the other bits. This gives a square of four states. <strong>The two orders disagree somewhere on the square exactly when three corners are retained.</strong></p>
@@ -67,5 +67,5 @@
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
 <a href="../notes/methods.html#ai-assistance">AI assistance</a>
-    <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
+    <a href="../notes/research-workflow.html">Open questions</a></footer>
 </body></html>

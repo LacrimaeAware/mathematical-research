@@ -1,12 +1,12 @@
-# Can a short interval have high rank?
+# Five marks, rank five
 
-Place each integer in a grid using its remainders after division by two numbers. Mark a run of consecutive integers. How many rank-one pieces does it take to reconstruct the pattern?
+Place the integers 0 through 4 on a grid with five rows and seven columns. Each number’s remainder after division by 5 gives its row. Its remainder after division by 7 gives its column.
 
 ## Five marks, five directions
 
-Divide by 5 for the row and by 7 for the column. The integers 0 through 4 occupy cells $(0,0)$ through $(4,4)$. Place a one in each of those cells and zeros elsewhere. The first five columns form the identity matrix, so the matrix has rank five.
+The marks run from $(0,0)$ to $(4,4)$. Put a one in each marked cell and zeros everywhere else. The first five columns form an identity matrix, so the matrix has rank five.
 
-A single rank-one piece has the form $f(i)g(j)$. Every column is a multiple of the same vector $f$. Adding two such pieces gives at most two independent columns. The five marked cells need five, one for each direction.
+The slider sets how many rank-one pieces you can use to rebuild the pattern. A rank-one piece has the form $f(i)g(j)$, so every column is a multiple of the same vector $f$. Two pieces give at most two independent columns. The five marks need five.
 
 Now start the run at 4. Its first three marks are $(4,4)$, $(0,5)$ and $(1,6)$. Even when the pattern wraps around the edges, all five marks land in different rows and different columns.
 
@@ -49,7 +49,7 @@ Put the integers 10,000 through 10,099 on a grid with 101 rows and 103 columns. 
 
 This is a constraint on approximating this particular matrix in these coordinates. Checking whether a single integer lies in the interval still takes just two comparisons.
 
-## Reproduce the calculation
+<h2 id="reproduce-the-calculation">Checks on the four grids</h2>
 
 The [Python checks](../../scripts/check_examples.py) test the four displayed grids and the product identity for 150 sequences of 20 shifts and filters. For each interval the script checks that its nonzero columns are distinct coordinate vectors, so their Gram matrix is the identity. It also verifies the squared error for each rank shown.
 

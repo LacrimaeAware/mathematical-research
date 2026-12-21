@@ -1,8 +1,10 @@
-# When does a factorial congruence break?
+# Factorial products after deleting divisors
 
-Take a prime $p\ge 7$ and split $p-1$ into two nonnegative integers $a,b$. Wilson’s theorem gives $a!b!\equiv(-1)^{a+1}\pmod p$. To see this, replace each factor in $(a+1)\cdots(p-1)$ by its negative complement modulo $p$.
+Start with $11+11$ and move one unit at a time from the first number to the second. Multiply their factorials, skipping every factor that divides 22 or 24. The first four products are all $1$ or $-1$ modulo 23. At $7+15$ the remainder jumps to 15.
 
-What if we delete every factor that divides $p-1$ or $p+1$ from **each** factorial? Start with the balanced split and move one step at a time. How long does the product stay at $1$ or $-1$?
+For any prime $p\ge7$, split $p-1$ into nonnegative integers $a,b$. Before any deletions, Wilson’s theorem gives $a!b!\equiv(-1)^{a+1}\pmod p$. To see this, replace each factor in $(a+1)\cdots(p-1)$ by its negative complement modulo $p$.
+
+Now delete the divisors of $p-1$ and $p+1$ from each factorial. The calculation below tracks the first step away from the balanced split where the reduced product leaves $\{1,-1\}$ modulo $p$.
 
 ## The first failed split for the prime 23
 

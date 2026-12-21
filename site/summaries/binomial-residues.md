@@ -1,8 +1,8 @@
-# Which columns of Pascal’s triangle reach every remainder?
+# Remainders in Pascal’s triangle
 
-Fix a column $k$ in Pascal’s triangle and read its entries $\binom{n}{k}$ as $n$ increases. Which remainders occur when those entries are divided by a power of a prime?
+Follow column 7 down Pascal’s triangle. Divide each entry by 3 and all three remainders appear. Divide by 9 and the only remainders are $0,1,3,6,8$.
 
-Column $k=7$ shows why the power matters. Its entries take all three possible remainders modulo $3$. Modulo $9$, the only remainders are $0,1,3,6,8$.
+In column $k$, the entries are $\binom{n}{k}$ for $n\ge k$. The question is which columns reach every possible remainder when the divisor is a prime power.
 
 The list modulo $9$ can be checked in just $27$ rows. For $1\le j\le7$, each $\binom{27}{j}$ is divisible by $9$, since $j\binom{27}{j}=27\binom{26}{j-1}$ and $j$ contains at most one factor of $3$. Expanding $\binom{n+27}{7}$ by how many entries come from the last $27$ gives the same remainder as $\binom{n}{7}$. Thus the first $27$ rows suffice, with entries above the triangle taken as zero.
 

@@ -1,10 +1,8 @@
-# Factorization obstructions and their algebraic consequences
+# A missing product in the 88 × 88 multiplication table
 
-An integer can fail to fit into two bounded factors even when its square fits into four and its cube into six. This tests an algebraic closure property called **seminormality**: whether including an element's square and cube forces the element itself to be included.
+No two positive integers up to 88 multiply to 5,940. Yet four integers at most 88 multiply to its square, and six multiply to its cube.
 
-One construction counts a family of missing products. A separate construction bounds how far a multiplication-table ring’s depth falls below its dimension.
-
-## An example with a cap of 88
+<h2 id="an-example-with-a-cap-of-88">Checking the missing product</h2>
 
 Take $N=5940$. If two factors at most $88$ multiplied to $N$, the smaller would have to lie between $68$ and $77$. None of those ten integers divides $5940$. The square and cube admit the following factorizations.
 
@@ -15,7 +13,7 @@ N^3 &= 55\cdot75\cdot81^2\cdot88^2.
 \end{aligned}
 $$
 
-This gives one obstruction at a small cap. Covering every sufficiently large cap requires a family of examples.
+In the associated algebra, this is a test of **seminormality**. If a ring contains an element’s square and cube, must it contain the element itself? The example shows how a missing product can violate that condition.
 
 ## A persistent square-and-cube obstruction
 
@@ -39,10 +37,10 @@ $$\liminf_{n\to\infty}\frac{\operatorname{dim}R_n-\operatorname{depth}R_n}{\oper
 
 This conclusion uses the pattern of ways a missing factorization can be repaired. The translation from that arithmetic pattern to ring depth builds on classical monoid-ring theory, including [Bruns, Li and Römer](https://arxiv.org/abs/math/0506221).
 
-## Further question and proof scope
+<h2 id="further-question-and-proof-scope">Packing factors into layers</h2>
 
 Prime-exponent vectors also connect the problem to configuration packing. The work gives a correspondence and examples where a fractional plan needs an extra whole layer. Whether one extra layer always suffices is the general round-up question.
 
 <!-- proof-scope:factor-packing -->
-Written arithmetic repair and depth arguments. A correction of an earlier multiplication-table example gives larger families of missing elements and associated Picard-group consequences.
+The construction gives a family of missing products. A separate argument bounds the difference between the dimension and depth of the associated ring.
 <!-- /proof-scope -->

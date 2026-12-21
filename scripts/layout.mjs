@@ -19,7 +19,7 @@ export function footer(note = false, slug = '') {
   const base = note ? '../' : '';
   return `<footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
 ${slug==='methods' ? '' : `<a href="${base}notes/methods.html#ai-assistance">AI assistance</a>`}
-    <a href="${repo}/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>`;
+    <a href="${base}notes/research-workflow.html">Open questions</a></footer>`;
 }
 
 // Static first frame, coloured by remainder mod 3. All 27 rows are exact integers.

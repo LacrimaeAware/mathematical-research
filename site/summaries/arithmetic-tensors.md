@@ -1,14 +1,14 @@
-# Prime-built arrays with near-maximal rank
+# Rank bounds for arrays of prime triples
 
-Can relationships among primes produce arrays that behave like random data? Pairwise residue conditions determine which triples are compatible; each compatible triple carries an additional sign. Collecting these signs produces a three-index array, or **tensor**.
+Pairwise residue tests determine which triples of primes qualify. Each qualifying triple carries a sign, either $+1$ or $-1$. Fix the first prime and use the other two to index the rows and columns of a matrix. Stacking those matrices gives a three-dimensional array called a **tensor**.
 
 [Koymans and Smith](https://arxiv.org/abs/2405.09311) use a trilinear large-sieve estimate for Rédei symbols in their work on sums of rational cubes and Selmer groups. The question here is what those estimates imply for these arrays.
 
 ## Result
 
-The argument gives distribution bounds for these signs and connects them to rank guarantees. In the associated finite random model, the tensor’s analytic rank is within a constant of the ambient dimension with high probability. Partition and slice rank also have near-maximal lower bounds.
+In the finite random model for these signs, the tensor’s analytic rank is within a constant of the ambient dimension with high probability. Partition and slice rank also have near-maximal lower bounds.
 
-The arithmetic argument transfers the relevant statistical conclusions to compatible prime data in a range where the number of chosen primes grows with their size.
+The arithmetic argument transfers the distribution estimates to compatible primes. Within the range below, the number of primes can grow with their size.
 
 High rank measures resistance to being expressed through a small collection of simpler components. It gives a quantitative way to describe the complexity of the resulting arithmetic patterns.
 

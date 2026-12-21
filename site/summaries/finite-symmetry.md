@@ -1,6 +1,8 @@
-# A seven-part pattern forced by symmetry
+# Seven classes in a symmetric graph
 
-How few connections can a network have if every four points must contain a connected pair? This is a version of a question from Turán’s extremal graph theory. [Li and Yang](https://arxiv.org/abs/2606.29284) study it for networks where a group supplies the same connection rule at every point, including what changes beyond groups of prime size.
+Pick any four vertices on a seven-cycle. At least two are neighbors. The same rule can force a much larger graph to contain seven groups arranged in a cycle, with every vertex connected to every member of the two neighboring groups.
+
+This is a version of a problem from Turán’s extremal graph theory. [Li and Yang](https://arxiv.org/abs/2606.29284) study it for networks where a group supplies the same connection rule at every point, including what changes beyond groups of prime size.
 
 ## Result
 
@@ -28,8 +30,8 @@ If $7$ divides $N=|G|$ and $N$ is coprime to $6$, the largest possible degree of
 
 The complementary graph has degree $N-|D|$, so the threshold above corresponds to degree greater than $5N/9$. At the same threshold, Illingworth gives a graph homomorphism to the complement of a seven-cycle when every vertex neighborhood is bipartite. The Cayley result starts from a $K_4$-free graph on the specified abelian group and identifies the seven classes as cosets of a subgroup. [Illingworth, Theorem 3.1(b)](https://doi.org/10.1017/S0963548322000050)
 
-## Proof scope
+<h2 id="proof-scope">What Lean checked</h2>
 
 <!-- proof-scope:finite-symmetry -->
-Written proof of the 4/9 structure theorem and its exact extremal consequences in the specified finite abelian groups. Specific finite density, quotient and fibre deductions are also checked in Lean.
+The structure theorem and its extremal consequences have written proofs. Lean also checked several steps involving densities, quotients and fibers.
 <!-- /proof-scope -->

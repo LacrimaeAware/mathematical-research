@@ -1,8 +1,10 @@
-# When repeated multiplication follows a polynomial
+# Counting products with repeated factors
 
-Choose a finite set of positive integers $S$. Form all products of exactly $k$ members of $S$, allowing repetition, and count the distinct answers. Although products collide in complicated ways, the count eventually agrees exactly with a polynomial in $k$.
+Choose $k$ factors from $1, 2, 16$, allowing repeats. Two factors give six different products. Three give ten. From $k=2$ onward, each extra factor adds exactly four to the count.
 
-The question is **how long it takes to reach that polynomial regime**. This is the arithmetic stabilization question raised in Section 6 of [Limbach, Scheidweiler and Triesch, *Effective Khovanskii, Ehrhart Polytopes, and the Erdős Multiplication Table Problem*](https://arxiv.org/html/2503.23578v1).
+For any finite set $S$ of positive integers, the number of distinct products eventually follows a polynomial in $k$.
+
+The **stabilization threshold** is the smallest $k$ for which the formula holds at $k$ and every larger value. Bounds on that threshold are the subject of Section 6 of [Limbach, Scheidweiler and Triesch, *Effective Khovanskii, Ehrhart Polytopes, and the Erdős Multiplication Table Problem*](https://arxiv.org/html/2503.23578v1).
 
 Writing each number as its vector of prime exponents turns multiplication into addition. Equal products become integer relations between these vectors. The proof localizes the arithmetic structure of minimal relations and bounds their size; carefully chosen chains supply the lower constructions.
 
@@ -35,10 +37,10 @@ The conversion from relation bounds to eventual polynomial behavior uses establi
 
 ## Literature connection and proof
 
-The upper bound addresses the arithmetic-specific onset question in the multiplication-table literature. [Sabuncu and Táfula's work on large-dimensional multiplication tables](https://arxiv.org/abs/2608.16163) provides a recent comparison: this result improves the stabilization bound, while their main asymptotic counting result is a different conclusion.
+The upper bound addresses the arithmetic-specific onset question in the multiplication-table literature. The stabilization bound improves on the one in [Sabuncu and Táfula’s work on large-dimensional multiplication tables](https://arxiv.org/abs/2608.16163). Their main result concerns the asymptotic count itself.
 
 <!-- proof-scope:multiplication-tables -->
-The sharp lower bound concerns selected alphabets; the upper bound also applies to the complete multiplication table. The proof uses established circuit-to-stabilization and Hilbert-series results.
+The upper bound covers the full multiplication table. The examples that attain the worst-case scale use selected sets of factors.
 <!-- /proof-scope -->
 
-[Factorization obstructions](factor-packing.md) studies another feature of the same multiplication structures: products missing from a bounded factorization even when their powers fit.
+The [example of 5,940](factor-packing.md) shows how a product can be missing from a multiplication table even when its square and cube can be built from factors under the same limit.

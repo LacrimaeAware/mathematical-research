@@ -1,11 +1,11 @@
 {
   "proofStatuses": {
-    "lean": "Lean-verified",
+    "lean": "One step checked in Lean",
     "written": "Written proof",
     "explored": "Partial results"
   },
   "proofDescriptions": {
-    "lean": "Lean checks a formal statement from its assumptions.",
+    "lean": "Lean checked one deduction from two stated assumptions.",
     "written": "A written argument for the stated result and assumptions.",
     "explored": "An open question with partial results or checked examples."
   },
@@ -19,7 +19,7 @@
     "optimization": "Optimization"
   },
   "reviewedOn": "2026-10-29",
-  "presentationUpdatedOn": "2026-11-18",
+  "presentationUpdatedOn": "2026-12-20",
   "sourceRevision": "07de204153aa00c3531c3bd89d599ff1471e90b60a85ac3d4022b5bb5eeb29aa",
   "entries": {
     "convolution-stability": {
@@ -31,8 +31,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written stability bounds for regular probability measures on locally compact Hausdorff groups and for positive states on finite Kac quantum groups, in the stated small-defect ranges.",
-      "brief": "A sharp leading bound on distance to a subgroup law, and a dimension-independent linear bound for finite quantum groups."
+      "scope": "The written argument covers locally compact groups and finite Kac quantum groups when the change under convolution is sufficiently small.",
+      "brief": "A sharp bound for distributions that change very little under convolution."
     },
     "multiplication-tables": {
       "subjects": [
@@ -43,8 +43,8 @@
       "proof": [
         "written"
       ],
-      "scope": "The sharp lower bound concerns selected alphabets; the upper bound also applies to the complete multiplication table. The proof uses established circuit-to-stabilization and Hilbert-series results.",
-      "brief": "A sharp worst-case stabilization bound over bounded integer sets, including an improved upper bound for the complete multiplication table."
+      "scope": "The upper bound covers the full multiplication table. The examples that attain the worst-case scale use selected sets of factors.",
+      "brief": "Bounds on how soon the number of products follows a polynomial."
     },
     "geometry-recovery": {
       "subjects": [
@@ -54,8 +54,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written coefficient stability, convex moment reconstruction and sample-recovery bounds for fixed complexity and separated, bounded boundaries.",
-      "brief": "Dimension-independent coefficient stability, convex reconstruction from label moments, and recovery bounds for corrupted samples."
+      "scope": "The recovery bounds assume a fixed number of separated boundaries at bounded distances from the origin.",
+      "brief": "How prediction error limits coefficient error for polynomial classifiers."
     },
     "binomial-residues": {
       "subjects": [
@@ -65,8 +65,8 @@
       "proof": [
         "written"
       ],
-      "scope": "For each fixed prime, a density-one set of columns attains every remainder modulo every power of the prime. A quantitative bound covers several primes simultaneously.",
-      "brief": "Almost every column of Pascal’s triangle attains every remainder modulo every power of a fixed prime, with a simultaneous bound for a growing range of primes."
+      "scope": "The argument also bounds how often a column misses a remainder when several primes are considered together.",
+      "brief": "For a fixed prime, almost every column reaches every remainder modulo every power of that prime."
     },
     "hidden-stages": {
       "subjects": [
@@ -76,8 +76,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written threshold for populations with at most m exponential stages: the joint distribution of m matched totals identifies the population distribution of stage count and unordered rates, while m−1 can fail. Uniform estimator guarantees assume a positive rate floor.",
-      "brief": "An exact matched-repeat threshold for hidden exponential stages, with direct recovery of intervention responses."
+      "scope": "With at most m exponential stages, the joint distribution of m runs per person identifies the population distribution of stage counts and unordered rates. One fewer run can leave ambiguity. Uniform estimates require a positive lower bound on rates.",
+      "brief": "How many runs per person reveal the number and rates of hidden stages."
     },
     "factor-packing": {
       "subjects": [
@@ -87,8 +87,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written arithmetic repair and depth arguments. A correction of an earlier multiplication-table example gives larger families of missing elements and associated Picard-group consequences.",
-      "brief": "Persistent factorization obstructions, larger families of missing elements, and a positive-proportion depth deficit."
+      "scope": "The construction gives a family of missing products. A separate argument bounds the difference between the dimension and depth of the associated ring.",
+      "brief": "An integer can be missing from a multiplication table even when its square and cube admit the corresponding factorizations."
     },
     "distinct-products": {
       "subjects": [
@@ -98,8 +98,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written combinatorial and sieve arguments for the distinct-product bound.",
-      "brief": "An upper bound toward the triple-product case of Erdős problem 425."
+      "scope": "The condition applies to any two distinct triples, including those that share a factor.",
+      "brief": "An upper bound for the three-factor case of Erdős problem 425."
     },
     "finite-symmetry": {
       "subjects": [
@@ -109,8 +109,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written proof of the 4/9 structure theorem and its exact extremal consequences in the specified finite abelian groups. Specific finite density, quotient and fibre deductions are also checked in Lean.",
-      "brief": "Index-seven structure and exact extremal Cayley graphs in specified finite abelian groups."
+      "scope": "The structure theorem and its extremal consequences have written proofs. Lean also checked several steps involving densities, quotients and fibers.",
+      "brief": "A seven-cycle appears in the structure of certain graphs on finite abelian groups."
     },
     "recurring-prime-gaps": {
       "subjects": [
@@ -119,8 +119,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written four-point selection law and gcd classification using Merikoski’s corrected four-group sieve and a fixed CRT construction. The modular corollary also uses the finite-group structure theorem.",
-      "brief": "A four-point selection law restricts the greatest common divisor of recurring consecutive-prime gaps to 2, 4 or 6."
+      "scope": "The proof uses Merikoski’s corrected four-group sieve. The modular consequence also uses the seven-class structure theorem.",
+      "brief": "The greatest common divisor of all recurring gaps is 2, 4 or 6."
     },
     "arithmetic-tensors": {
       "subjects": [
@@ -131,8 +131,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written finite tensor results and arithmetic transfer using external Koymans–Smith estimates. The later elliptic-curve deduction is conditional on the named Cassels-pairing and analytic inputs.",
-      "brief": "Distribution and rank guarantees for prime-symbol arrays, with a further application to quadratic twists of an elliptic curve."
+      "scope": "The rank results concern the finite model. The application to elliptic curves depends on the stated pairing and analytic estimates.",
+      "brief": "Rank bounds in a random model and distribution estimates for triples of primes."
     },
     "matching-stability": {
       "subjects": [
@@ -142,8 +142,8 @@
       "proof": [
         "written"
       ],
-      "scope": "Written global matching theorem. Constants depend on the number of boundaries and the threshold bound, independently of ambient dimension; colliding boundaries are allowed.",
-      "brief": "A linear bound matches Gaussian decision boundaries even when coincident boundaries cancel."
+      "scope": "The bound allows coincident boundaries. Its constant depends on their number and maximum distance from the origin.",
+      "brief": "A bound on the distance between decision boundaries whose effects nearly cancel."
     },
     "prime-patterns": {
       "subjects": [
@@ -154,8 +154,8 @@
         "lean",
         "written"
       ],
-      "scope": "Lean checks the matching-based gap deduction assuming the quantitative Selberg estimate and the labelled Bennett–Frieze matching theorem. The stronger Rankin-style gap bound has a written proof.",
-      "brief": "Two constructions bound the length of gaps among prime-pattern candidates. Lean checks the matching-based deduction under two stated hypotheses."
+      "scope": "Lean checked the step from two assumed results to the matching bound. The assumptions were the quantitative Selberg estimate and the labelled Bennett–Frieze matching theorem. The stronger Rankin-style bound has a separate written proof.",
+      "brief": "Two lower bounds on the longest gaps left by a sieve for fixed patterns."
     }
   }
 }

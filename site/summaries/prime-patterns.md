@@ -1,12 +1,14 @@
-# Two constructions for gaps in prime-pattern candidates
+# Gaps between candidates for prime patterns
 
-How long can an interval contain no starting position where all numbers in a fixed pattern pass the small-prime divisibility tests? Two covering constructions give lower bounds for that length.
+Start with the pair $n,n+2$. Cross out $n$ if either number is divisible by 2, 3 or 5. This leaves a stretch of eleven consecutive starting positions with no surviving pair.
 
-For a pair such as $n,n+2$, these are gaps between **sieve candidates**. [Ziller and Morack's paired Jacobsthal function](https://arxiv.org/abs/1706.00317) gives one connection to prime-pair questions.
+A pair that passes these tests is a **sieve candidate**. Either number might still be composite. The two constructions below give lower bounds on the longest gap between candidates as more primes enter the sieve.
+
+[Ziller and Morack's paired Jacobsthal function](https://arxiv.org/abs/1706.00317) gives one connection to prime-pair questions.
 
 ## A small sieve by hand
 
-For the pair $n,n+2$, remove starting positions where either number is divisible by $2$, $3$ or $5$. Modulo $30$ the surviving starts are $11,17,29$. The longest empty stretch runs from $18$ through $28$, so its length is $11$. A larger sieve can remove more of those survivors.
+The longest empty stretch runs from $18$ through $28$, so its length is $11$. A larger sieve can remove more of those survivors.
 
 ## The object being measured
 
@@ -34,10 +36,10 @@ The second construction adapts the classical Rankin strategy to fixed patterns, 
 
 [Ford, Konyagin, Maynard, Pomerance and Tao, *Long gaps in sieved sets*](https://arxiv.org/abs/1802.07604) discusses limitations of its method for higher-dimensional sieves. That broader setting does not have all the fixed-shift structure used in this comparison.
 
-## Formal proof scope
+<h2 id="formal-proof-scope">What Lean checked</h2>
 
 <!-- proof-scope:prime-patterns -->
-Lean checks the matching-based gap deduction assuming the quantitative Selberg estimate and the labelled Bennett–Frieze matching theorem. The stronger Rankin-style gap bound has a written proof.
+Lean checked the step from two assumed results to the matching bound. The assumptions were the quantitative Selberg estimate and the labelled Bennett–Frieze matching theorem. The stronger Rankin-style bound has a separate written proof.
 <!-- /proof-scope -->
 
 ## A related probability calculation

@@ -1,8 +1,10 @@
-# Current mathematical questions
+# Open questions
 
-## How many observations reveal shared factors when some rows are corrupted?
+Several measurements may rise and fall together because they share a hidden factor. The first problem is to estimate the shape of that variation when some rows of data have been replaced.
 
-Several measurements can vary together because of a few hidden factors. Suppose the number of factors and the center are known, background noise can differ by coordinate, and a small fraction of whole observations can be replaced. Even among the clean observations, magnitudes can vary so widely that a covariance matrix need not exist. The target is the shape of the distribution, which describes the relative spread in different directions.
+<h2 id="how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">Hidden factors in corrupted data</h2>
+
+Suppose the center and the number of factors are known. The background noise can differ by coordinate, and a small fraction of entire rows can be replaced. Even the clean data may vary so widely that a covariance matrix does not exist. The target is the relative spread of the distribution in different directions.
 
 For independent elliptical observations, a recovery theorem separates the factor component from the diagonal noise when the factor directions are sufficiently spread out, the noise is bounded above and below, and a positive lower bound on factor strengths is known.
 

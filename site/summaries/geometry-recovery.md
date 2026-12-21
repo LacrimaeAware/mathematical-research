@@ -1,6 +1,6 @@
-# Recovering hidden boundaries from accurate predictions
+# Recovering boundaries from predictions
 
-Consider a classifier whose label changes each time an input crosses one of several straight boundaries. If a polynomial predictor almost always gives the same label, how closely must it reproduce those boundaries?
+In the example, a classifier changes its answer at $-1$ and $1$. The dashed lines show where a second classifier changes its answer. The shaded area under the bell curve gives the probability that they disagree.
 
 Suppose the inputs are standard Gaussian and the target has $r$ separated boundaries with bounded offsets. For a normalized polynomial predictor of degree at most $r$, sufficiently small prediction error bounds the **error in the polynomial coefficients** by a constant times the prediction error. That constant is independent of the surrounding dimension. Normalization matters because doubling every coefficient leaves all predictions unchanged.
 
@@ -41,7 +41,7 @@ A two-boundary example gives a raw-sample lower bound of order $(m+1)/N$. A sepa
 Near a true boundary, the label switches sides. The proof turns the probability of missed sign changes into coefficient estimates, then separates the relevant coordinates from the surrounding ones. Convex reconstruction uses the curvature of a Gaussian absolute-value objective.
 
 <!-- proof-scope:geometry-recovery -->
-Written coefficient stability, convex moment reconstruction and sample-recovery bounds for fixed complexity and separated, bounded boundaries.
+The recovery bounds assume a fixed number of separated boundaries at bounded distances from the origin.
 <!-- /proof-scope -->
 
 [Matching stability](matching-stability.md) handles boundaries that collide or cancel. [Recovery with unknown label noise](noisy-boundary-recovery.md) gives a measurement threshold for recovering two boundaries together with their error rates.

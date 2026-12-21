@@ -8,7 +8,7 @@
   const x = t => 54+193*t;
   const y = p => 212-196*p;
   const percent = p => (p*100).toFixed(2)+'%';
-  let theta = 1;
+  let theta = 0;
   let time = Math.log(2);
 
   function prediction(t) {
@@ -58,6 +58,6 @@
     const optimum=Math.log((theta+2)/(theta+1));
     chooseTime(time===optimum ? Math.log(2) : optimum);
   });
-  chooseRate(buttons[1]);
+  chooseRate(buttons.find(b=>b.getAttribute('aria-pressed')==='true'));
   get('timing-lab').hidden=false;
 })();

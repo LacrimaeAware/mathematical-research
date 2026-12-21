@@ -4,7 +4,7 @@ Start at **10**. Flip the left bit and then the right bit. Reverse the order and
 
 <!-- operator-demo -->
 
-The timing of the check matters. If we inspect only the final state, both paths pass. Checking after each flip lets the intermediate state decide the outcome.
+If we checked only the destination, both paths would reach **01**. Checking after each flip makes the route matter.
 
 ## Which starting states reveal the difference?
 

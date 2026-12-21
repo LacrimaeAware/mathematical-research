@@ -1,19 +1,19 @@
-# Recovering two boundaries and their noise rates
+# Recovering two boundaries from noisy labels
 
-Suppose a device reports whether two hidden linear tests agree, but sometimes flips its answer. The two output classes may have different, unknown error rates. Can the measurements identify both the hidden tests and the errors?
-
-Recovery with unknown asymmetric label noise has an established theory, including [Scott, Blanchard and Handy’s work](https://proceedings.mlr.press/v30/Scott13.html). This study asks which low-order measurements contain enough information for a specific two-boundary model.
+In one model, two lines meet at a right angle. In the other, they meet at $60^\circ$. Each model gives a point a positive label when its two linear tests agree and a negative label when they disagree. Sometimes it flips the label by mistake.
 
 ## Result
 
-**Two different pairs of boundaries and noise rates can have identical label-weighted population moments through degree three.** Under the Gaussian model below, adding selected fourth-degree moments identifies both the boundaries and the rates. The ambiguity concerns what these moments reveal. A method using the full observations can access other information.
+With Gaussian inputs and the error rates in the [example below](#two-models-that-agree-through-degree-three), the two models have identical **label-weighted moments through degree three**. A single fourth-degree moment tells them apart.
 
-A label-weighted moment averages the observed label multiplied by a polynomial of the input coordinates. The degree tells us which polynomial measurements are available.
+To calculate one of these moments, multiply the reported label by a polynomial in the point’s coordinates and take the average over the population. The degree refers to the polynomial.
 
-| Available measurements | What they determine |
+| Measurements under the Gaussian model | What they determine |
 |---|---|
-| Label-weighted moments through degree three | Can leave two different geometries and noise channels indistinguishable |
-| Selected fourth-degree moments, together with lower-degree measurements | Recover both boundaries and both flip rates under the model |
+| Label-weighted moments through degree three | Different boundaries and error rates can give the same values |
+| Selected fourth-degree moments together with lower-degree moments | Both boundaries and both error rates, up to the model’s symmetries |
+
+[Scott, Blanchard and Handy](https://proceedings.mlr.press/v30/Scott13.html) study the broader problem of recovery when the two classes have different unknown error rates.
 
 ## The model
 

@@ -1,7 +1,7 @@
 <header class="flip-lead">
 <div class="question"><h1>When does the <em>order</em> of two flips matter?</h1>
-<p class="intro">Start at <code id="s0">10</code> and flip each bit once. Either order should take you to <code id="s1">01</code>. What changes if a path stops the moment it enters an excluded state?</p>
-<p class="finding">The order matters for some starting point exactly when <strong>three corners of the square remain.</strong></p>
+<p class="intro">Start at <code id="s0">10</code> and flip each bit once. Both routes lead to <code id="s1">01</code>, but a blocked corner stops any route that passes through it.</p>
+<p class="finding">The order can change the outcome exactly when <strong>three corners remain.</strong></p>
 </div>
 <figure hidden id="board" data-flip-demo aria-label="Two routes between opposite corners"><figcaption><span>Toggle 00 or 11 to change the routes.</span><button type="button" id="reset"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9a7 7 0 1 1 2 6m-2-12v6h6"/></svg>Reset</button></figcaption>
 <div class="diagram">

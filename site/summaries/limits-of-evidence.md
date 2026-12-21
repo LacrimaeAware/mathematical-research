@@ -1,8 +1,8 @@
-# Measuring how a rare event can disappear
+# Two events that never coincide
 
-If two events each occur 10% of the time, independence gives a 1% chance of both occurring. Keeping both individual rates fixed, it takes a change of exactly **2% in total variation distance** to bring the joint probability to zero.
+Each event occurs 10% of the time. If they are independent, they coincide 1% of the time. To eliminate that overlap while keeping both rates at 10%, we have to move **2% of the probability mass**.
 
-The four outcomes show where the probability goes.
+One percentage point comes from “both” and one from “neither.” The two middle rows each gain a point.
 
 | Outcome | Independent | Never coincide |
 |---|---|---|
@@ -11,7 +11,7 @@ The four outcomes show where the probability goes.
 | Second only | 9% | 10% |
 | Neither | 81% | 80% |
 
-The probability of **exactly one** event rises from 18% to 20%. That accounts for the full distance, since only the two middle rows gain probability.
+The probability of **exactly one** event rises from 18% to 20%. This two-point change is the total variation distance between the two distributions.
 
 ## Unequal event rates
 

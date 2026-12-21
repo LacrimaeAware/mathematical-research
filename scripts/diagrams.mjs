@@ -63,9 +63,9 @@ function factorial() {
 export function examples() {
   const studies=[
     ['operator-order','When does the order of two flips matter?',routes(),'Removing 11 blocks the lower route.'],
-    ['operator-rank','Can a short interval have high rank?',marks(),'A rank-two approximation keeps two of five marks.'],
-    ['hidden-stages','What can a second observation reveal?',waiting(),'Speeding up each stage separates the two completion curves.'],
-    ['factorial-products','When does a factorial congruence break?',factorial(),'After deleting factors, the split 7 + 15 breaks the pattern modulo 23.']
+    ['operator-rank','Five marks, rank five',marks(),'A rank-two approximation keeps two of five marks.'],
+    ['hidden-stages','Two groups, one waiting-time distribution',waiting(),'Speeding up each stage separates the two completion curves.'],
+    ['factorial-products','Factorial products modulo 23',factorial(),'After deleting factors, the split 7 + 15 breaks the pattern modulo 23.']
   ];
   const rows=studies.map(([id,title,svg,caption])=>
     '<a href="notes/'+id+'.html"><span class="sample-name">'+title+'</span>'+
@@ -173,24 +173,24 @@ function slices() {
   return series(3,k=>{
     const x=22+91*k,y=72-k*22;
     return path('M'+x+' '+y+'h102v102h-102Z',ink,1.5,'white')+
-      series(16,i=>dot(x+15+i%4*24,y+15+24*Math.floor(i/4),6.5,(i+k*2)%5===0?amber:i%3===k?teal:light));
+      series(16,i=>dot(x+15+i%4*24,y+15+24*Math.floor(i/4),6.5,(i+k*2)%5<2?amber:teal));
   });
 }
 
 const pictures={
   'convolution-stability':[()=>wheel(12,i=>i%2===0),'Adding two even hours always lands on another even hour.'],
   'finite-symmetry':[()=>wheel(7,i=>[0,2,4,6].includes(i)),'Four selected vertices. The edge from 6 to 0 joins two of them.'],
-  'prime-patterns':[sieve,'Only 11, 17 and 29 survive the sieve modulo 30.'],
+  'prime-patterns':[sieve,'Only 11, 17 and 29 survive as starting points modulo 30.'],
   'multiplication-tables':[membership,'Reachable exponents of 2 for products of 1, 2 and 16. Gray marks the gaps.'],
   'limits-of-evidence':[overlap,'Each event still covers ten of the hundred points.'],
-  'factor-packing':[packing,'The square and cube of 5,940 fit the factor limit.'],
+  'factor-packing':[packing,'Every factor shown is at most 88.'],
   'factorial-products':[factorial,'The reduced products for five consecutive splits of 22.'],
-  'distinct-products':[triangleProduct,'Two different triples can give the same product.'],
+  'distinct-products':[triangleProduct,'Both triples give 60. They share the factor 5.'],
   'recurring-prime-gaps':[primes,'Distances between consecutive primes, from 3 through 23.'],
   'geometry-recovery':[gaussian,'The shaded regions show where the two predictions differ.'],
   'matching-stability':[wedge,'The shaded wedges are where the two tests disagree.'],
-  'noisy-boundary-recovery':[classNoise,'Each outlined point has a flipped label in this example.'],
-  'arithmetic-tensors':[slices,'Fixing one index at a time turns a three-index array into a stack of matrices.']
+  'noisy-boundary-recovery':[classNoise,'The right-angle example. Outlined points have flipped labels.'],
+  'arithmetic-tensors':[slices,'Each layer fixes the first prime. The two colors represent the two possible signs.']
 };
 export function diagram(slug) {
   const entry=pictures[slug];

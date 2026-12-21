@@ -1,6 +1,6 @@
-# How many repeats reveal hidden stages?
+# Different stages, same waiting-time distribution
 
-Two populations have identical waiting-time distributions on a single run. In A, everyone completes a single stage. In B, half the people need two stages. Can a second run from the same person reveal the difference?
+In group A, everyone finishes a task in one stage. In group B, half the people need two stages. The two groups have the same distribution of finishing times on a single run. Select **+1** to see what happens when every stage speeds up.
 
 ## Two populations with the same single-run distribution
 
@@ -21,7 +21,7 @@ $$
 
 Averaging this with the one-stage density $2e^{-2t}$ gives $e^{-t}$, exactly the density in A.
 
-**Why pairing helps.** In B the individual mean waiting times are $1/2$ and $3/2$, equally likely. Two runs from the same individual are independent given the type. Their covariance therefore equals the variance of the individual means. Each mean differs from $1$ by $1/2$, so the covariance is $1/4$. In A everyone has the same mean, so the covariance is zero.
+**Why pairing helps.** Time the same person twice. In B, people who take longer on the first run tend to take longer again because they are more likely to belong to the two-stage group. The individual mean waiting times are $1/2$ and $3/2$, equally likely. Two runs from the same individual are independent given the type. Their covariance therefore equals the variance of the individual means. Each mean differs from $1$ by $1/2$, so the covariance is $1/4$. In A everyone has the same mean, so the covariance is zero.
 
 **Why the distinction matters.** Add $1$ to each stage rate. The new mean in A is $1/2$. In B the two types now have means $1/3$ and $1/2+1/3$, so the population mean is $7/12$. Even perfect knowledge of the original single-run density would leave the choice between these two predictions open.
 
@@ -69,8 +69,8 @@ Here the controlling quantity is the **number of exponential stages within each 
 
 A separate discrete-time model uses independent geometric stages and multiplies their success probabilities by a known factor. Its exact total-time distribution identifies the accelerated law. An intermediate checkpoint can also reduce the observation cost: in explicit examples, one checkpoint removes the growth in episode count caused by a long known block of stages.
 
-## Proof scope
+<h2 id="proof-scope">The role of the stage limit</h2>
 
 <!-- proof-scope:hidden-stages -->
-Written threshold for populations with at most m exponential stages: the joint distribution of m matched totals identifies the population distribution of stage count and unordered rates, while m−1 can fail. Uniform estimator guarantees assume a positive rate floor.
+With at most m exponential stages, the joint distribution of m runs per person identifies the population distribution of stage counts and unordered rates. One fewer run can leave ambiguity. Uniform estimates require a positive lower bound on rates.
 <!-- /proof-scope -->

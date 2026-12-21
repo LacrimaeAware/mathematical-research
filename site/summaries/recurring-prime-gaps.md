@@ -1,8 +1,8 @@
-# A common-divisor restriction on recurring prime gaps
+# The greatest common divisor of recurring prime gaps
 
-Some distances between consecutive primes occur infinitely often. These recurring distances are called **Polignac numbers**. Polignac’s conjecture predicts that every positive even distance recurs; the twin-prime conjecture is the distance-two case.
+A gap of 2 separates 11 and 13, and a gap of 4 separates 13 and 17. Distances that occur infinitely often between consecutive primes are called **Polignac numbers**. The twin-prime conjecture says that 2 is one of them.
 
-The question here concerns what the recurring distances must have in common. The argument uses the four-group sieve in [Merikoski’s *Limit points of normalized prime gaps*, Proposition 18 in the corrected version](https://arxiv.org/html/1811.03008v3#S4).
+We can restrict the greatest common divisor of all recurring gaps without identifying any particular one. The argument uses the four-group sieve in [Merikoski’s *Limit points of normalized prime gaps*, Proposition 18 in the corrected version](https://arxiv.org/html/1811.03008v3#S4).
 
 ## Result
 
@@ -10,7 +10,7 @@ The four-point selection law gives a restriction on the entire set of recurring 
 
 $$\gcd(\mathrm{POL})\in\{2,4,6\}.$$
 
-All recurring prime gaps are even. This result narrows their **greatest common divisor** to three possibilities, ruling out any shared prime divisor greater than three. It constrains the collection without needing to identify a particular gap that recurs.
+All recurring prime gaps are even. This result narrows their **greatest common divisor** to three possibilities, ruling out any shared prime divisor greater than three.
 
 ## The four-point law
 

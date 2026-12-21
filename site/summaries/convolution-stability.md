@@ -1,6 +1,8 @@
-# When does a probability law barely change under convolution?
+# When adding two draws preserves a distribution
 
-Choose two independent even hours on a 12-hour clock, uniformly from 0, 2, 4, 6, 8 and 10. Add them modulo 12. The sum is again uniform on the six even hours. A probability law with this property is called *idempotent* under convolution.
+Pick an even hour on a 12-hour clock, with equal chances for 0, 2, 4, 6, 8 and 10. Pick a second hour independently in the same way. Add them modulo 12. Each even hour is still equally likely.
+
+A probability law that stays the same when two independent draws are combined this way is called *idempotent* under convolution.
 
 On a locally compact group, an exactly idempotent probability law is uniform on a compact subgroup, in the sense of Haar probability. How close must a law be to one of these exact examples if combining two independent draws changes the distribution only slightly?
 

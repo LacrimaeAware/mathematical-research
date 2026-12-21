@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Current mathematical questions · Mathematical investigations</title>
+<title>Open questions · Mathematical investigations</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../vendor/katex.min.css">
 <script src="../proof-tags.js" defer></script>
@@ -17,13 +17,13 @@
       <a href="https://github.com/LacrimaeAware/mathematical-research">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div></header>
-<main class="frame note" id="content"><header class="note-lead"><div class="argument"><h1>Current mathematical questions</h1></div></header>
+<main class="frame note" id="content"><header class="note-lead"><div class="argument"><h1>Open questions</h1><p>Several measurements may rise and fall together because they share a hidden factor. The first problem is to estimate the shape of that variation when some rows of data have been replaced.</p></div></header>
 <div class="reading"><details class="contents" open><summary>In this note</summary><nav aria-label="In this note">
-    <a href="#how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">How many observations reveal shared factors when some rows are corrupted?</a>
+    <a href="#how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">Hidden factors in corrupted data</a>
 <a href="#how-much-can-a-distribution-change-when-two-draws-are-combined">How much can a distribution change when two draws are combined?</a>
 <a href="#how-many-labels-are-needed-to-recover-gaussian-decision-boundaries">How many labels are needed to recover Gaussian decision boundaries?</a>
-    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose"><h2 id="how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">How many observations reveal shared factors when some rows are corrupted?</h2>
-<p>Several measurements can vary together because of a few hidden factors. Suppose the number of factors and the center are known, background noise can differ by coordinate, and a small fraction of whole observations can be replaced. Even among the clean observations, magnitudes can vary so widely that a covariance matrix need not exist. The target is the shape of the distribution, which describes the relative spread in different directions.</p>
+    <a class="to-top" href="#content">Back to top ↑</a></nav></details><article class="prose">
+<h2 id="how-many-observations-reveal-shared-factors-when-some-rows-are-corrupted">Hidden factors in corrupted data</h2><p>Suppose the center and the number of factors are known. The background noise can differ by coordinate, and a small fraction of entire rows can be replaced. Even the clean data may vary so widely that a covariance matrix does not exist. The target is the relative spread of the distribution in different directions.</p>
 <p>For independent elliptical observations, a recovery theorem separates the factor component from the diagonal noise when the factor directions are sufficiently spread out, the noise is bounded above and below, and a positive lower bound on factor strengths is known.</p>
 <p>When every row is eligible for replacement, the current method uses an initial estimate whose sample bound grows quadratically in the number of coordinates at fixed accuracy, up to logarithmic factors. Whether that cost is necessary remains open. With an additional clean sample whose size grows linearly with dimension, a separate method avoids the quadratic term for a fixed number of factors. Can the same saving be obtained without a trusted sample when the factor strengths are unequal?</p>
 <h2 id="how-much-can-a-distribution-change-when-two-draws-are-combined">How much can a distribution change when two draws are combined?</h2>
@@ -34,5 +34,5 @@
 </article></div></main>
 <footer class="frame"><a href="https://github.com/LacrimaeAware">LacrimaeAware</a>
 <a href="../notes/methods.html#ai-assistance">AI assistance</a>
-    <a href="https://github.com/LacrimaeAware/mathematical-research/blob/main/scripts/check_examples.py">Python checks ↗</a></footer>
+    <a href="../notes/research-workflow.html">Open questions</a></footer>
 </body></html>

@@ -1,14 +1,14 @@
-# Matching decision boundaries even when they cancel
+# When two decision boundaries cancel
 
-Two models can give almost identical answers while using different internal parameters. Understanding when their parameters must also agree is an inverse-stability problem, studied for neural networks by [Berner, Elbrächter and Grohs](https://arxiv.org/abs/1905.09803).
+Crossing a line flips the model’s answer. Put two lines in the same place and the answer flips twice, leaving it unchanged. In the drawing, the lines meet at a small angle. The shaded wedges show where the two tests disagree.
 
-Here a model changes its binary answer each time an input crosses a straight boundary. Crossing two identical boundaries changes the answer twice, so the effects cancel. This makes it possible for a model to contain extra boundaries that its predictions barely reveal.
+The question is how close the boundaries must be if their effects almost always cancel. This is an example of **inverse stability**, a problem [Berner, Elbrächter and Grohs](https://arxiv.org/abs/1905.09803) also study for neural networks.
 
 ## Result
 
-The theorem gives a **linear bound on the cost of pairing boundaries that nearly cancel**, under Gaussian inputs. It allows boundaries to coincide or approach one another. Its constant depends on the number of boundaries and their distance from the origin, independently of the surrounding dimension.
+For Gaussian inputs, suppose an even number of boundary tests usually give the same combined answer. The boundaries can be paired so that the total cost of matching them is at most a constant times the probability of the less common answer. The constant depends on the number of boundaries and their maximum distance from the origin. It stays the same as the input dimension grows.
 
-Exact cancellation already explains why identical boundaries disappear. The quantitative result measures how close the boundaries must be when cancellation is only approximate. If the true boundaries are separated and the prediction error is sufficiently small, every true boundary matches a distinct estimated one with error proportional to prediction error.
+If the true boundaries are separated and the prediction error is sufficiently small, every true boundary matches a distinct estimated one with error proportional to prediction error.
 
 ## The guarantee
 

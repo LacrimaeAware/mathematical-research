@@ -99,9 +99,9 @@ for(const slug of [...Object.keys(research.entries),...supportingPages]){
 }
 const rows=await Promise.all(Object.entries(research.entries).map(async ([slug,entry])=>{
     const title=(await readFile(path.join(root,'site/summaries',`${slug}.md`),'utf8')).split('\n')[0].replace(/^# /,'').trim();
-    return `| [${title}](site/summaries/${slug}.md) | ${entry.brief} | ${entry.proof.map(key=>research.proofStatuses[key]).join(' · ')} |`;
+    return `| [${title}](https://lacrimaeaware.github.io/mathematical-research/notes/${slug}.html) | ${entry.brief} | ${entry.proof.map(key=>research.proofStatuses[key]).join(' · ')} |`;
 }));
-await writeFile(path.join(root,'RESEARCH.md'), `# Research index\n\n[Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)\n\nWorked examples · [Operator composition and rank](site/summaries/operator-rank.md) · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)\n\n| Research | Result or question | Proof status |\n|---|---|---|\n${rows.join('\n')}\n\nFull research proofs and Lean files are kept separately. [Proof labels and AI assistance](site/summaries/methods.md)\n`);
+await writeFile(path.join(root,'RESEARCH.md'), `# Research index\n\n[Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)\n\nWorked examples · [Operator composition and rank](https://lacrimaeaware.github.io/mathematical-research/notes/operator-rank.html) · [Bit flips and order](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) · [Waiting times](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html) · [Factorial products](https://lacrimaeaware.github.io/mathematical-research/notes/factorial-products.html)\n\n| Research | Result or question | Proof status |\n|---|---|---|\n${rows.join('\n')}\n\n[Methods and AI assistance](https://lacrimaeaware.github.io/mathematical-research/notes/methods.html)\n`);
 await writeFile(path.join(out,'.nojekyll'),'');
 console.log(`Built the overview and ${Object.keys(research.entries).length + supportingPages.length} notes in dist/.`);
 

@@ -1,6 +1,6 @@
-# A bound toward Erdős’s distinct-product problem
+# Distinct products of three numbers
 
-[Erdős problem 425](https://www.erdosproblems.com/425) asks how many integers can be chosen from $1$ to $n$ while keeping every product of a fixed number of distinct choices unique. Prime numbers provide a natural starting set. The question is how much larger a set can be.
+The triples $2,5,6$ and $3,4,5$ both multiply to 60. The three-factor case of [Erdős problem 425](https://www.erdosproblems.com/425) asks how many integers from 1 to $n$ we can keep if every triple of distinct numbers must give a different product. The primes up to $n$ already work.
 
 ## Result
 
@@ -12,7 +12,7 @@ Erdős’s proposed upper bound is $\pi(n)+O(n^{2/3})$. The bound above still ha
 
 ## Condition on the products
 
-For instance, $\{2,3,4,5,6\}$ fails because $2\cdot6\cdot5=3\cdot4\cdot5$. Both triples include $5$. Any test that requires six distinct elements misses this collision.
+The two triples in the drawing share the factor 5. A test that requires six distinct numbers would miss this collision.
 
 The condition includes pairs of subsets that share an element. The bound holds for sufficiently large $n$, with an absolute implied constant.
 

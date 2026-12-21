@@ -2,21 +2,21 @@
 
 [Browse the visual portfolio](https://lacrimaeaware.github.io/mathematical-research/) · [Repository overview](README.md)
 
-Worked examples · [Operator composition and rank](site/summaries/operator-rank.md) · [Bit flips and order](site/summaries/operator-order.md) · [Waiting times](site/summaries/hidden-stages.md) · [Factorial products](site/summaries/factorial-products.md)
+Worked examples · [Operator composition and rank](https://lacrimaeaware.github.io/mathematical-research/notes/operator-rank.html) · [Bit flips and order](https://lacrimaeaware.github.io/mathematical-research/notes/operator-order.html) · [Waiting times](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html) · [Factorial products](https://lacrimaeaware.github.io/mathematical-research/notes/factorial-products.html)
 
 | Research | Result or question | Proof status |
 |---|---|---|
-| [When does a probability law barely change under convolution?](site/summaries/convolution-stability.md) | A sharp leading bound on distance to a subgroup law, and a dimension-independent linear bound for finite quantum groups. | Written proof |
-| [When repeated multiplication follows a polynomial](site/summaries/multiplication-tables.md) | A sharp worst-case stabilization bound over bounded integer sets, including an improved upper bound for the complete multiplication table. | Written proof |
-| [Recovering hidden boundaries from accurate predictions](site/summaries/geometry-recovery.md) | Dimension-independent coefficient stability, convex reconstruction from label moments, and recovery bounds for corrupted samples. | Written proof |
-| [Which columns of Pascal’s triangle reach every remainder?](site/summaries/binomial-residues.md) | Almost every column of Pascal’s triangle attains every remainder modulo every power of a fixed prime, with a simultaneous bound for a growing range of primes. | Written proof |
-| [How many repeats reveal hidden stages?](site/summaries/hidden-stages.md) | An exact matched-repeat threshold for hidden exponential stages, with direct recovery of intervention responses. | Written proof |
-| [Factorization obstructions and their algebraic consequences](site/summaries/factor-packing.md) | Persistent factorization obstructions, larger families of missing elements, and a positive-proportion depth deficit. | Written proof |
-| [A bound toward Erdős’s distinct-product problem](site/summaries/distinct-products.md) | An upper bound toward the triple-product case of Erdős problem 425. | Written proof |
-| [A seven-part pattern forced by symmetry](site/summaries/finite-symmetry.md) | Index-seven structure and exact extremal Cayley graphs in specified finite abelian groups. | Written proof |
-| [A common-divisor restriction on recurring prime gaps](site/summaries/recurring-prime-gaps.md) | A four-point selection law restricts the greatest common divisor of recurring consecutive-prime gaps to 2, 4 or 6. | Written proof |
-| [Prime-built arrays with near-maximal rank](site/summaries/arithmetic-tensors.md) | Distribution and rank guarantees for prime-symbol arrays, with a further application to quadratic twists of an elliptic curve. | Written proof |
-| [Matching decision boundaries even when they cancel](site/summaries/matching-stability.md) | A linear bound matches Gaussian decision boundaries even when coincident boundaries cancel. | Written proof |
-| [Two constructions for gaps in prime-pattern candidates](site/summaries/prime-patterns.md) | Two constructions bound the length of gaps among prime-pattern candidates. Lean checks the matching-based deduction under two stated hypotheses. | Lean-verified · Written proof |
+| [When adding two draws preserves a distribution](https://lacrimaeaware.github.io/mathematical-research/notes/convolution-stability.html) | A sharp bound for distributions that change very little under convolution. | Written proof |
+| [Counting products with repeated factors](https://lacrimaeaware.github.io/mathematical-research/notes/multiplication-tables.html) | Bounds on how soon the number of products follows a polynomial. | Written proof |
+| [Recovering boundaries from predictions](https://lacrimaeaware.github.io/mathematical-research/notes/geometry-recovery.html) | How prediction error limits coefficient error for polynomial classifiers. | Written proof |
+| [Remainders in Pascal’s triangle](https://lacrimaeaware.github.io/mathematical-research/notes/binomial-residues.html) | For a fixed prime, almost every column reaches every remainder modulo every power of that prime. | Written proof |
+| [Different stages, same waiting-time distribution](https://lacrimaeaware.github.io/mathematical-research/notes/hidden-stages.html) | How many runs per person reveal the number and rates of hidden stages. | Written proof |
+| [A missing product in the 88 × 88 multiplication table](https://lacrimaeaware.github.io/mathematical-research/notes/factor-packing.html) | An integer can be missing from a multiplication table even when its square and cube admit the corresponding factorizations. | Written proof |
+| [Distinct products of three numbers](https://lacrimaeaware.github.io/mathematical-research/notes/distinct-products.html) | An upper bound for the three-factor case of Erdős problem 425. | Written proof |
+| [Seven classes in a symmetric graph](https://lacrimaeaware.github.io/mathematical-research/notes/finite-symmetry.html) | A seven-cycle appears in the structure of certain graphs on finite abelian groups. | Written proof |
+| [The greatest common divisor of recurring prime gaps](https://lacrimaeaware.github.io/mathematical-research/notes/recurring-prime-gaps.html) | The greatest common divisor of all recurring gaps is 2, 4 or 6. | Written proof |
+| [Rank bounds for arrays of prime triples](https://lacrimaeaware.github.io/mathematical-research/notes/arithmetic-tensors.html) | Rank bounds in a random model and distribution estimates for triples of primes. | Written proof |
+| [When two decision boundaries cancel](https://lacrimaeaware.github.io/mathematical-research/notes/matching-stability.html) | A bound on the distance between decision boundaries whose effects nearly cancel. | Written proof |
+| [Gaps between candidates for prime patterns](https://lacrimaeaware.github.io/mathematical-research/notes/prime-patterns.html) | Two lower bounds on the longest gaps left by a sieve for fixed patterns. | One step checked in Lean · Written proof |
 
-Full research proofs and Lean files are kept separately. [Proof labels and AI assistance](site/summaries/methods.md)
+[Methods and AI assistance](https://lacrimaeaware.github.io/mathematical-research/notes/methods.html)
